@@ -1,0 +1,113 @@
+{
+  "matchId": "14169062",
+  "url": "https://cybershoke.net/ru/match/14169062",
+  "tournament": "Онлайн",
+  "date": "2026-12-22T08:30:23.812Z",
+  "maps": [
+    {
+      "map": "de_inferno",
+      "players": [
+        {
+          "id": "76561199542530681",
+          "name": "AuraTeam",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 24,
+          "deaths": 15,
+          "assists": 7,
+          "adr": 125.09091186523438,
+          "kast": 81.81818389892578
+        },
+        {
+          "id": "76561199417613918",
+          "name": "ЯнаЦист",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 23,
+          "deaths": 14,
+          "assists": 6,
+          "adr": 101.63636016845703,
+          "kast": 90.90909576416016
+        },
+        {
+          "id": "76561198016993317",
+          "name": "АНТОН ЮРИЧ",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 20,
+          "deaths": 16,
+          "assists": 4,
+          "adr": 84.54545593261719,
+          "kast": 86.36363983154297
+        },
+        {
+          "id": "76561198053530322",
+          "name": "ZAZA_",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 19,
+          "deaths": 15,
+          "assists": 7,
+          "adr": 100.5,
+          "kast": 86.36363983154297
+        },
+        {
+          "id": "76561198054507577",
+          "name": "kvsmstr",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 19,
+          "deaths": 19,
+          "assists": 7,
+          "adr": 89.68181610107422,
+          "kast": 77.2727279663086
+        },
+        {
+          "id": "76561199144510024",
+          "name": "63dealer",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 17,
+          "deaths": 19,
+          "assists": 6,
+          "adr": 69.7727279663086,
+          "kast": 72.7272720336914
+        },
+        {
+          "id": "76561198983961745",
+          "name": "Адмирал Борщенко",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 14,
+          "deaths": 13,
+          "assists": 5,
+          "adr": 71.31818389892578,
+          "kast": 77.2727279663086
+        },
+        {
+          "id": "76561198064889555",
+          "name": "msn",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 9,
+          "deaths": 17,
+          "assists": 3,
+          "adr": 43.95454406738281,
+          "kast": 54.54545593261719
+        },
+        {
+          "id": "76561198587515885",
+          "name": "RJ",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 9,
+          "deaths": 17,
+          "assists": 5,
+          "adr": 63.727272033691406,
+          "kast": 68.18181610107422
+        },
+        {
+          "id": "76561198197222927",
+          "name": "goodipAN",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 6,
+          "deaths": 16,
+          "assists": 4,
+          "adr": 32,
+          "kast": 72.7272720336914
+        }
+      ]
+    }
+  ]
+}

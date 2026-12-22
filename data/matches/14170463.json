@@ -1,0 +1,113 @@
+{
+  "matchId": "14170463",
+  "url": "https://cybershoke.net/ru/match/14170463",
+  "tournament": "Онлайн",
+  "date": "2026-12-22T08:17:17.348Z",
+  "maps": [
+    {
+      "map": "de_anubis",
+      "players": [
+        {
+          "id": "76561198843347969",
+          "name": "sandor",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 31,
+          "deaths": 12,
+          "assists": 6,
+          "adr": 135.63636779785156,
+          "kast": 77.2727279663086
+        },
+        {
+          "id": "76561198394184895",
+          "name": "muts1",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 20,
+          "deaths": 15,
+          "assists": 5,
+          "adr": 99.09091186523438,
+          "kast": 81.81818389892578
+        },
+        {
+          "id": "76561198146956427",
+          "name": "Tatakae",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 18,
+          "deaths": 13,
+          "assists": 3,
+          "adr": 87.13636016845703,
+          "kast": 72.7272720336914
+        },
+        {
+          "id": "76561198059120185",
+          "name": "Instructor",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 17,
+          "deaths": 19,
+          "assists": 9,
+          "adr": 94.36363983154297,
+          "kast": 72.7272720336914
+        },
+        {
+          "id": "76561199109745015",
+          "name": "q1nce_",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 17,
+          "deaths": 16,
+          "assists": 9,
+          "adr": 99.31818389892578,
+          "kast": 72.7272720336914
+        },
+        {
+          "id": "76561198728309900",
+          "name": "BB-00",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 14,
+          "deaths": 19,
+          "assists": 6,
+          "adr": 63.90909194946289,
+          "kast": 59.09090805053711
+        },
+        {
+          "id": "76561198984765872",
+          "name": "molodoiebatel",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 12,
+          "deaths": 16,
+          "assists": 6,
+          "adr": 61.227272033691406,
+          "kast": 72.7272720336914
+        },
+        {
+          "id": "76561199482946683",
+          "name": "Oleg123",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 12,
+          "deaths": 18,
+          "assists": 2,
+          "adr": 42.90909194946289,
+          "kast": 59.09090805053711
+        },
+        {
+          "id": "76561198130643805",
+          "name": "BRUN1WE",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 10,
+          "deaths": 12,
+          "assists": 6,
+          "adr": 49.90909194946289,
+          "kast": 81.81818389892578
+        },
+        {
+          "id": "76561198283381727",
+          "name": "LITE | St1gmat",
+          "avatar": null,
+          "kills": 7,
+          "deaths": 20,
+          "assists": 5,
+          "adr": 43.681819915771484,
+          "kast": 59.09090805053711
+        }
+      ]
+    }
+  ]
+}

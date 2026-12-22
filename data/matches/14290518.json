@@ -1,0 +1,113 @@
+{
+  "matchId": "14290518",
+  "url": "https://cybershoke.net/ru/match/14290518",
+  "tournament": "Онлайн",
+  "date": "2026-12-22T08:18:16.572Z",
+  "maps": [
+    {
+      "map": "de_dust2",
+      "players": [
+        {
+          "id": "76561199022192304",
+          "name": "Pizdets_tip",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 25,
+          "deaths": 16,
+          "assists": 6,
+          "adr": 123.73912811279297,
+          "kast": 65.21739196777344
+        },
+        {
+          "id": "76561198849641921",
+          "name": "suffixx",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 24,
+          "deaths": 18,
+          "assists": 11,
+          "adr": 131.56521606445312,
+          "kast": 86.9565200805664
+        },
+        {
+          "id": "76561199109745015",
+          "name": "q1nce_",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 23,
+          "deaths": 15,
+          "assists": 4,
+          "adr": 119.13043212890625,
+          "kast": 82.60869598388672
+        },
+        {
+          "id": "76561198332241457",
+          "name": "demych",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 22,
+          "deaths": 19,
+          "assists": 6,
+          "adr": 86.65217590332031,
+          "kast": 69.56521606445312
+        },
+        {
+          "id": "76561198090688036",
+          "name": "Kara7evich",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 20,
+          "deaths": 15,
+          "assists": 9,
+          "adr": 102.9565200805664,
+          "kast": 78.26087188720703
+        },
+        {
+          "id": "76561198042805941",
+          "name": "PRADA_CODE",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 16,
+          "deaths": 18,
+          "assists": 2,
+          "adr": 65.21739196777344,
+          "kast": 52.173912048339844
+        },
+        {
+          "id": "76561198158360502",
+          "name": "✪ AlikD*ck ✪",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 11,
+          "deaths": 13,
+          "assists": 2,
+          "adr": 32.956520080566406,
+          "kast": 69.56521606445312
+        },
+        {
+          "id": "76561198587515885",
+          "name": "RJ",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 11,
+          "deaths": 20,
+          "assists": 9,
+          "adr": 59.30434799194336,
+          "kast": 69.56521606445312
+        },
+        {
+          "id": "76561199210250164",
+          "name": "so1sloow",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 10,
+          "deaths": 20,
+          "assists": 12,
+          "adr": 58.91304397583008,
+          "kast": 65.21739196777344
+        },
+        {
+          "id": "76561198681103731",
+          "name": "Анальный бур",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 8,
+          "deaths": 19,
+          "assists": 5,
+          "adr": 33.5217399597168,
+          "kast": 56.52173614501953
+        }
+      ]
+    }
+  ]
+}

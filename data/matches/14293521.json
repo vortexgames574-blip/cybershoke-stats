@@ -1,0 +1,113 @@
+{
+  "matchId": "14293521",
+  "url": "https://cybershoke.net/ru/match/14293521",
+  "tournament": "Онлайн",
+  "date": "2026-12-22T08:18:32.706Z",
+  "maps": [
+    {
+      "map": "de_inferno",
+      "players": [
+        {
+          "id": "76561198849641921",
+          "name": "suffixx",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 49,
+          "deaths": 13,
+          "assists": 5,
+          "adr": 190.9166717529297,
+          "kast": 95.83332824707031
+        },
+        {
+          "id": "76561198283381727",
+          "name": "St1gmat",
+          "avatar": null,
+          "kills": 26,
+          "deaths": 21,
+          "assists": 9,
+          "adr": 123.83333587646484,
+          "kast": 79.16667175292969
+        },
+        {
+          "id": "76561198728309900",
+          "name": "BB-00",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 26,
+          "deaths": 19,
+          "assists": 6,
+          "adr": 97.66666412353516,
+          "kast": 83.33332824707031
+        },
+        {
+          "id": "76561198332241457",
+          "name": "demych",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 19,
+          "deaths": 21,
+          "assists": 5,
+          "adr": 76.41666412353516,
+          "kast": 70.83332824707031
+        },
+        {
+          "id": "76561198059120185",
+          "name": "Instructor",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 18,
+          "deaths": 19,
+          "assists": 3,
+          "adr": 71.54166412353516,
+          "kast": 66.66667175292969
+        },
+        {
+          "id": "76561198090688036",
+          "name": "Kara7evich",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 17,
+          "deaths": 20,
+          "assists": 8,
+          "adr": 92.375,
+          "kast": 66.66667175292969
+        },
+        {
+          "id": "76561199109745015",
+          "name": "q1nce_",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 15,
+          "deaths": 20,
+          "assists": 9,
+          "adr": 87.25,
+          "kast": 62.5
+        },
+        {
+          "id": "76561198064889555",
+          "name": "msn",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 6,
+          "deaths": 20,
+          "assists": 4,
+          "adr": 37.16666793823242,
+          "kast": 54.16666793823242
+        },
+        {
+          "id": "76561198681103731",
+          "name": "Анальный бур",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 6,
+          "deaths": 21,
+          "assists": 7,
+          "adr": 40.83333206176758,
+          "kast": 58.33333206176758
+        },
+        {
+          "id": "76561199210250164",
+          "name": "so1sloow",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 6,
+          "deaths": 20,
+          "assists": 6,
+          "adr": 43.45833206176758,
+          "kast": 58.33333206176758
+        }
+      ]
+    }
+  ]
+}

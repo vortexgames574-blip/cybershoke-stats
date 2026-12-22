@@ -1,0 +1,113 @@
+{
+  "matchId": "14175077",
+  "url": "https://cybershoke.net/ru/match/14175077",
+  "tournament": "Онлайн",
+  "date": "2026-12-22T08:27:21.778Z",
+  "maps": [
+    {
+      "map": "de_dust2",
+      "players": [
+        {
+          "id": "76561198843347969",
+          "name": "sandor",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 25,
+          "deaths": 16,
+          "assists": 14,
+          "adr": 137.2083282470703,
+          "kast": 87.5
+        },
+        {
+          "id": "76561199542530681",
+          "name": "AuraTeam",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 21,
+          "deaths": 16,
+          "assists": 7,
+          "adr": 104.375,
+          "kast": 83.33332824707031
+        },
+        {
+          "id": "76561198054507577",
+          "name": "kvsmstr",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 20,
+          "deaths": 16,
+          "assists": 8,
+          "adr": 91.79166412353516,
+          "kast": 66.66667175292969
+        },
+        {
+          "id": "76561198587515885",
+          "name": "RJ",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 18,
+          "deaths": 18,
+          "assists": 8,
+          "adr": 91.5,
+          "kast": 66.66667175292969
+        },
+        {
+          "id": "76561198146956427",
+          "name": "Tatakae",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 17,
+          "deaths": 18,
+          "assists": 9,
+          "adr": 78.91666412353516,
+          "kast": 75
+        },
+        {
+          "id": "76561198394184895",
+          "name": "muts1",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 16,
+          "deaths": 20,
+          "assists": 6,
+          "adr": 69.04166412353516,
+          "kast": 70.83332824707031
+        },
+        {
+          "id": "76561198016993317",
+          "name": "АНТОН ЮРИЧ",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 15,
+          "deaths": 17,
+          "assists": 6,
+          "adr": 66.45833587646484,
+          "kast": 58.33333206176758
+        },
+        {
+          "id": "76561198197222927",
+          "name": "goodipAN",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 15,
+          "deaths": 17,
+          "assists": 4,
+          "adr": 54.5,
+          "kast": 75
+        },
+        {
+          "id": "76561198130643805",
+          "name": "BRUN1WE",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 13,
+          "deaths": 20,
+          "assists": 4,
+          "adr": 56.04166793823242,
+          "kast": 54.16666793823242
+        },
+        {
+          "id": "76561198984765872",
+          "name": "molodoiebatel",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 13,
+          "deaths": 17,
+          "assists": 7,
+          "adr": 58.58333206176758,
+          "kast": 75
+        }
+      ]
+    }
+  ]
+}
