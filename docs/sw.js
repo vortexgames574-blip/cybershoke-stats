@@ -1,5 +1,5 @@
 // sw.js
-const CACHE_NAME = 'cs-stats-v6'; // Меняйте версию при каждом обновлении
+const CACHE_NAME = 'cs-stats-v7'; // Меняйте версию при каждом обновлении
 const urlsToCache = [
   './',
   './index.html',
