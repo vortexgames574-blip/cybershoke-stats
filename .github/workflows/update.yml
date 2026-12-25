@@ -24,6 +24,18 @@ jobs:
       - name: Устанавливаем Playwright и Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Python для парсинга демок
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Устанавливаем зависимости парсера
+        run: |
+          python -m venv venv
+          venv/bin/python -m pip install -r requirements.txt
+          venv/bin/python -c "from awpy import Demo"
+
       - name: Собираем новые матчи
         run: npm run update
 
@@ -31,5 +43,5 @@ jobs:
         run: |
           git config --global user.name "GEIMERI Bot"
           git config --global user.email "bot@geimeri.com"
-          git add docs/data/stats.json data/matches/
+          git add docs/data/stats.json data/matches/ data/highlights/
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update stats [skip ci]" && git push)

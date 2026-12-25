@@ -12,3 +12,5 @@ venv/
 # Игнорировать системный мусор
 .DS_Store
 Thumbs.db
+node_modules/
+screenshots/

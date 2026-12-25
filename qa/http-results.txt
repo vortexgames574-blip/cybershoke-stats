@@ -1,0 +1,5 @@
+
+> cybershoke-stats@3.5.0 test:http
+> node qa/browser.cjs --http
+
+Playwright HTTP OK 27 resources

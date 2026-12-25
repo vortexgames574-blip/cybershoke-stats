@@ -131,7 +131,7 @@
   }
 
   function tournamentLinkHtml(data) {
-    if (!data.url) return '';
+    if (!/^https?:\/\//i.test(data.url||'')) return '';
     return `<div class="winners-actions"><a class="btn-primary" href="${esc(data.url)}" target="_blank" rel="noopener">Открыть турнир на Cybershoke</a></div>`;
   }
 
@@ -217,6 +217,9 @@
     root.innerHTML = `${bar}${banner}<div class="winners-wrap">${currentHtml(current)}${timelineHtml}</div>`;
 
     root.querySelectorAll('.winner-chip.link').forEach((chip) => {
+      chip.tabIndex=0;
+      chip.setAttribute('role','link');
+      chip.onkeydown=e=>{if(e.key==='Enter')chip.click()};
       chip.addEventListener('click', (ev) => {
         ev.preventDefault();
         ev.stopPropagation();

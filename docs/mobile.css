@@ -1,0 +1,627 @@
+@media(min-width:1800px) {
+  body {
+    --side:248px;
+    font-size:16px;
+  }
+  .head,.compact,.line {
+    min-height:68px;
+  }
+  .match {
+    min-height:76.4px;
+  }
+  .hero {
+    padding:38px;
+  }
+  .hero>.art {
+    width:960px;
+  }
+  .gallery:not(.home) {
+    gap:24px;
+  }
+}
+@media(max-width:1500px) {
+  .four,.teamgrid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .teamgrid {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+}
+@media(max-width:1300px) {
+  body {
+    --side:190px;
+  }
+  #rail {
+    padding-inline:7px;
+  }
+  :root {
+    --pad:14px;
+    --gap:14px;
+  }
+  .compact {
+    grid-template-columns:24px 1fr 54px 54px 70px;
+  }
+  .match {
+    gap:9px;
+  }
+  .mapnames {
+    max-width:42%;
+    white-space:normal;
+    text-align:right;
+  }
+  .thumb {
+    width:64px;
+  }
+  .gallery .line {
+    gap:6px;
+  }
+  .gallery .line small,.team .row>span:last-child {
+    flex:none;
+  }
+  .profile>.row {
+    flex-wrap:wrap;
+  }
+}
+@media(max-width:1120px) {
+  .split:not(.org) {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+  .hero>.art,.banner>.art {
+    width:690px;
+    max-width:80%;
+    mask-image:linear-gradient(90deg,transparent 5%,black 78%);
+  }
+  .gallery {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .gallery .cover {
+    aspect-ratio:2.3;
+  }
+  .cover .art {
+    width:130.5%;
+    left:-15%;
+  }
+  .org {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+}
+@media(max-width:960px) {
+  :root {
+    --bar:60px;
+    --safe:env(safe-area-inset-bottom,0px);
+    --dock:calc(62px + var(--safe));
+  }
+  body,body.slim {
+    --side:0;
+  }
+  #rail,.desktop {
+    display:none!important;
+  }
+  .mobile {
+    display:block!important;
+  }
+  .mobile.tools,.mobile.tabs {
+    display:flex!important;
+  }
+  #bar {
+    padding:env(safe-area-inset-top) 14px 0;
+    gap:8px;
+  }
+  #bar .brand {
+    display:flex!important;
+  }
+  #bar .brand span,.tourney svg,.tourney small,.search span,kbd {
+    display:none;
+  }
+  .tourney {
+    flex:1;
+  }
+  .tourney select {
+    max-width:100%;
+    padding-inline:9px;
+  }
+  .search {
+    width:44px;
+    justify-content:center;
+    flex:none;
+  }
+  #dock {
+    position:fixed;
+    inset:auto 0 0;
+    display:grid!important;
+    grid-template-columns:repeat(5,1fr);
+    height:var(--dock);
+    padding:4px 2px var(--safe);
+    border-top:1px solid var(--border);
+  }
+  #dock a,#dock button {
+    flex-direction:column;
+    justify-content:center;
+    gap:4px;
+    background:none;
+    border:0;
+    padding:2px;
+    color:var(--text-muted);
+    font-size:12px;
+    margin:0;
+  }
+  #view {
+    padding:16px max(14px,env(safe-area-inset-right)) calc(var(--dock) + 60px) max(14px,env(safe-area-inset-left));
+  }
+  .commit {
+    position:fixed;
+    inset:auto 0 var(--dock);
+    margin:0;
+    border-radius:0;
+    justify-content:space-between;
+  }
+  #view:has(.commit) {
+    padding-bottom:calc(var(--dock) + 105px);
+  }
+  .commit .primary {
+    flex:1;
+  }
+  #up {
+    bottom:calc(var(--dock) + 12px);
+  }
+  body:has(.commit) #up {
+    display:none;
+  }
+  #registered {
+    scroll-margin-top:80px;
+  }
+  .team:not(.visible) {
+    display:none;
+  }
+  .teams,.four {
+    grid-template-columns:1fr;
+  }
+  input,textarea,select {
+    font-size:16px;
+  }
+  .tabs a,.tabs button {
+    padding:8px 11px;
+  }
+  .gallery .cover {
+    aspect-ratio:2.45;
+  }
+  .head,.line,.compact,.score {
+    min-height:54px;
+  }
+  .compact.labels,.score.labels {
+    min-height:38px;
+  }
+  .profile .numbers {
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:16px;
+  }
+  .profile .metric {
+    grid-column:span 2;
+  }
+  .profile .metric:nth-child(-n+2) {
+    grid-column:span 3;
+  }
+  .pool {
+    max-height:46dvh;
+  }
+  .modal-content {
+    max-height:88dvh;
+  }
+  .tools input[type=number] {
+    max-width:90px;
+  }
+  #toast:not(:empty) {
+    bottom:calc(var(--dock) + 76px);
+  }
+}
+@media(max-width:670px) {
+  .gallery {
+    grid-template-columns:1fr;
+  }
+  .hero {
+    padding:12px 16px 18px;
+  }
+  .hero>.art {
+    max-width:none;
+    width:560px;
+    right:-48px;
+    left:auto;
+    mask-image:linear-gradient(90deg,transparent 37%,#0009 76%,black);
+  }
+  .hero .row {
+    justify-content:start;
+    gap:6px;
+  }
+  .hero .metric {
+    padding:0 18px;
+  }
+  .hero h1 {
+    font-size:30px;
+    margin-bottom:12px;
+  }
+  .quick {
+    display:grid;
+    grid-template-columns:1fr 1.24fr 1fr;
+    gap:6px;
+  }
+  .quick a {
+    padding:6px 2px;
+    font-size:13px;
+    gap:5px;
+  }
+  .quick svg {
+    width:17px;
+  }
+  h1 {
+    font-size:24px;
+  }
+  h2 {
+    font-size:17px;
+  }
+  .identity .ava {
+    width:56px;
+    height:56px;
+  }
+  .profile .tools {
+    gap:5px;
+  }
+  .profile .tools>* {
+    padding-inline:10px;
+  }
+  .score {
+    grid-template-columns:1fr 78px 52px;
+    font-size:13px;
+  }
+  .score>:nth-child(3),.score>:nth-child(4) {
+    display:none;
+  }
+  .match {
+    display:grid;
+    grid-template-columns:64px 1fr 18px;
+    gap:2px 10px;
+  }
+  .match .thumb,.match svg {
+    grid-row:1/3;
+  }
+  .match svg {
+    grid-column:3;
+  }
+  .match small {
+    display:inline;
+    margin-left:8px;
+  }
+  .mapnames {
+    max-width:none;
+    text-align:left;
+  }
+  .tools {
+    gap:7px;
+  }
+  .tools>input[type=search] {
+    flex-basis:100%;
+  }
+  .tabs {
+    gap:3px;
+  }
+  .tabs a,.tabs button {
+    font-size:13px;
+    padding:8px;
+  }
+  .pair {
+    gap:7px;
+  }
+  .pair select {
+    padding-inline:3px;
+  }
+  .pair .person {
+    gap:5px;
+  }
+  .pair .ava {
+    width:25px;
+    height:25px;
+  }
+  .banner {
+    padding:16px;
+  }
+  .banner>.art {
+    max-width:100%;
+  }
+  .banner h1 {
+    text-shadow:0 2px 5px #111;
+  }
+  .head,.line,.compact,.score {
+    padding-inline:11px;
+  }
+  .more {
+    font-size:13px;
+    gap:0;
+  }
+  .more svg {
+    width:16px;
+  }
+  .compact {
+    grid-template-columns:21px 1fr 46px 39px 59px;
+    font-size:13px;
+    gap:3px;
+  }
+  .compact b.good,.compact b.bad {
+    padding:2px 5px;
+  }
+  .compact .person {
+    gap:6px;
+  }
+  .compact .ava {
+    width:26px;
+    height:26px;
+  }
+  .labels,.compact small {
+    font-size:12px;
+  }
+  .member select {
+    max-width:83px;
+    padding-inline:5px;
+  }
+  .member {
+    gap:6px;
+  }
+  .member .square {
+    width:44px;
+  }
+  .numbers strong {
+    font-size:21px;
+  }
+  .hero small:first-child:not(.metric small) {
+    font-size:10px;
+  }
+  .line a {
+    max-width:100%;
+  }
+  .line.row:not(a,button) {
+    gap:5px;
+  }
+  .checks {
+    gap:4px;
+  }
+}
+@media(max-width:380px) {
+  :root {
+    --pad:10px;
+    --gap:12px;
+  }
+  #view {
+    padding-inline:9px;
+  }
+  #bar {
+    gap:5px;
+    padding-inline:9px;
+  }
+  .quick svg {
+    display:none;
+  }
+  .quick a {
+    font-size:12px;
+  }
+  #dock a,#dock button {
+    font-size:11px;
+  }
+  .compact {
+    grid-template-columns:16px 1fr 41px 34px 52px;
+    padding-inline:6px;
+    font-size:12px;
+  }
+  .compact.labels {
+    font-size:11px;
+  }
+  .compact .ava {
+    width:22px;
+    height:22px;
+  }
+  .compact .person {
+    gap:4px;
+  }
+  .hero .metric {
+    padding:0 11px;
+  }
+  .hero h1 {
+    font-size:26px;
+  }
+  .hero .row small {
+    letter-spacing:.07em!important;
+  }
+  .hero {
+    padding-inline:12px;
+  }
+  .profile .tools>* {
+    font-size:13px;
+    padding-inline:7px;
+  }
+  .profile .numbers {
+    gap:12px 4px;
+  }
+  .metric small {
+    font-size:12px;
+  }
+  .gallery .cover {
+    aspect-ratio:2.15;
+  }
+  .cover .art {
+    width:140%;
+    left:-20%;
+  }
+  .heading h1 {
+    font-size:21px;
+  }
+  .duel span {
+    font-size:12px;
+  }
+  .tabs button,.tabs a {
+    font-size:12px;
+  }
+  .tools button,.tools .btn {
+    padding-inline:9px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+.phone-stat {
+  display:none;
+}
+.team .person b,.member .person b {
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.team .row>span:last-child {
+  flex:none;
+}
+dialog.modal {
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  background:transparent;
+  border:0;
+}
+.wa-layout {
+  display:grid;
+  grid-template-columns: minmax(180px,1fr) 2fr;
+  gap:14px;
+}
+.wa-form {
+  padding:12px;
+}
+.wa-photo img {
+  max-width:100%;
+  max-height:200px;
+}
+.wa-actions,.wa-player-row,.wa-photo {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:10px 0;
+}
+.wa-field {
+  margin:10px 0;
+}
+.wa-list-item {
+  padding:8px;
+  cursor:pointer;
+}
+.wa-li-move {
+  flex:none;
+}
+.wa-move,.close-btn {
+  width:44px;
+  height:44px;
+}
+.close-btn {
+  float:right;
+}
+.wa-player-row input {
+  flex:1 1 124px;
+}
+@media(min-width:1301px) and (max-width:1500px) {
+  .four {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  .four .team {
+    --pad:10px;
+    font-size:13px;
+  }
+  .four .person b {
+    font-size:13px;
+  }
+}
+@media(max-width:960px) {
+  .profile .numbers:has(.metric:nth-child(6)) .metric {
+    grid-column:span 2;
+  }
+  .profile .numbers:has(.metric:nth-child(6)) {
+    grid-template-columns:repeat(4,1fr);
+  }
+  .wa-layout {
+    grid-template-columns:1fr;
+  }
+  .team .person b {
+    white-space:normal;
+  }
+  .tabs.steps button {
+    flex-grow:1;
+  }
+}
+@media(max-width:670px) {
+  .score {
+    grid-template-columns:1fr 94px 44px;
+  }
+  .score .phone-stat {
+    display:block;
+    font-size:12px;
+  }
+  .score .person b {
+    white-space:normal;
+  }
+  .line.member {
+    flex-wrap:nowrap;
+  }
+  .member .person b {
+    white-space:normal;
+  }
+  .heading .tools {
+    flex-wrap:wrap;
+  }
+  .hero .art {
+    opacity:.82;
+  }
+  .tools>select {
+    flex-basis:128px;
+  }
+  .tools input[type=number] {
+    display:block;
+  }
+  .banner small {
+    color:white;
+  }
+  .pair .person b {
+    white-space:normal;
+  }
+}
+@media(max-width:380px) {
+  .member .ava {
+    display:none;
+  }
+  .member select {
+    width:74px;
+  }
+  .head>button {
+    padding-inline:7px;
+    flex-shrink:0;
+  }
+  .team .row {
+    gap:4px;
+  }
+  .tools label {
+    flex-basis:94px;
+  }
+  .hero>.art {
+    right:-70px;
+  }
+}
+@media(max-height:550px) and (max-width:960px) {
+  #bar {
+    position:static;
+  }
+  .pool {
+    max-height:none;
+  }
+  body:has(input:focus,textarea:focus) :is(#dock,.commit) {
+    display:none!important;
+  }
+}

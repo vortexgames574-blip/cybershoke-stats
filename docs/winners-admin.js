@@ -30,6 +30,7 @@
 
   function getStatsPlayers() {
     try {
+      if (db?.tournaments?.['Все матчи']) return db.tournaments['Все матчи'].players;
       if (!currentStats) return [];
       return Array.isArray(currentStats.players) ? currentStats.players : [];
     } catch (e) { return []; }
@@ -84,13 +85,14 @@
   function ensureModal() {
     let modal = document.getElementById(MODAL_ID);
     if (modal) return modal;
-    modal = document.createElement('div');
+    modal = document.createElement('dialog');
     modal.id = MODAL_ID;
+    modal.onclose = () => {modal.style.display = 'none'};
     modal.className = 'modal';
     modal.style.display = 'none';
     modal.innerHTML = `
       <div class="modal-content glass-card winners-admin-modal">
-        <span class="close-btn" onclick="closeWinnersAdmin()">×</span>
+        <button class="close-btn" aria-label="Закрыть" onclick="closeWinnersAdmin()">×</button>
         <div class="card-header"><h2>Редактор победителей</h2></div>
         <div class="wa-layout">
           <aside class="wa-list">
@@ -106,7 +108,7 @@
           <button class="btn-outline" id="wa-exit">Выйти из редактора</button>
         </div>
         <p class="wa-note" style="margin-top:10px;">
-          Первый турнир в списке — большой блок на главной, остальные уходят в хронологию.
+          Первый турнир в списке — первый блок в разделе «Победители», остальные уходят в хронологию.
           После правок нажмите «Скачать winners.json» и замените файл <code>docs/data/winners.json</code> в проекте, затем закоммитьте.
         </p>
       </div>
@@ -133,8 +135,11 @@
     `).join('');
 
     list.querySelectorAll('.wa-list-item').forEach((el) => {
+      el.tabIndex=0;
+      el.onkeydown=e=>{if(e.target===el&&e.key==='Enter')el.click()};
       el.addEventListener('click', (ev) => {
         if (ev.target.closest('.wa-move')) return;
+        readFormIntoDraft();
         activeIdx = Number(el.dataset.idx);
         renderList();
         renderForm();
@@ -398,13 +403,14 @@
     if (activeIdx >= draft.length) activeIdx = 0;
     const modal = ensureModal();
     modal.style.display = 'block';
+    modal.showModal();
     renderList();
     renderForm();
   };
 
   window.closeWinnersAdmin = function () {
     const modal = document.getElementById(MODAL_ID);
-    if (modal) modal.style.display = 'none';
+    if (modal) { modal.close(); modal.style.display = 'none'; }
   };
 
   document.addEventListener('DOMContentLoaded', () => {

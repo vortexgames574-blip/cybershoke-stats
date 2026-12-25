@@ -1,3 +1,4 @@
+import {inspectMatch} from './highlights.js';
 // collect.js — Скачивание демки (ZIP/BZ2) + Парсинг awpy + Склейка с DOM
 import { chromium } from 'playwright';
 import fs from 'fs-extra';
@@ -108,7 +109,7 @@ async function main() {
   if (lines.length === 0) return console.log('Нет ссылок в matches.txt.');
   console.log(`Найдено ${lines.length} строк для обработки.`);
 
-  const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--start-maximized'] });
+  const browser = await chromium.launch(process.env.CI ? {headless:true} : { channel: 'chrome', headless: false, args: ['--start-maximized'] });
   const context = await browser.newContext({ viewport: null });
   const page = await context.newPage();
 
@@ -354,6 +355,7 @@ async function main() {
               assists: ap.assists || 0,
               adr: ap.adr, 
               kast: ap.kast, 
+              rounds_played: ap.rounds_played,
               rating: ap.rating
             });
           });
@@ -372,6 +374,8 @@ async function main() {
       }
 
       if (collectedMaps.length > 0) {
+        const cards=await inspectMatch(page,matchId,collectedMaps).catch(()=>[]);
+        if(cards.length) await fs.outputJson(path.join(__dirname,'data','highlights',matchId+'.json'),cards,{spaces:2});
         await fs.writeJson(outFile, { matchId, url, tournament: tournamentName, date: matchDate, maps: collectedMaps }, { spaces: 2 });
         console.log(`  [+] Файл сохранён: ${matchId}.json`);
       } else {

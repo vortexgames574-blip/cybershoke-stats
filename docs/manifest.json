@@ -4,15 +4,15 @@
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0b0e14",
-  "theme_color": "#4d6bfe",
+  "theme_color": "#12161e",
   "icons": [
     {
-      "src": "https://ui-avatars.com/api/?name=G&background=4d6bfe&color=fff&size=192",
+      "src": "img/g192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://ui-avatars.com/api/?name=G&background=4d6bfe&color=fff&size=512",
+      "src": "img/g512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

@@ -1,3 +1,6 @@
+import {clipURL} from './highlights.js';
+import { opponentPreview, details, extended } from './analytics.js';
+import { scoreMap, onlineStats, compareOnline } from './online-rating.js';
 // build.js — АГРЕГАЦИЯ ДАННЫХ + ВАЛИДАЦИЯ + КЭШ АВАТАРОК
 import fs from 'fs-extra';
 import path from 'path';
@@ -6,6 +9,8 @@ import fetch from 'node-fetch';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MATCHES_DIR = path.join(__dirname, 'data', 'matches');
+const lineups=fs.readJsonSync(path.join(__dirname, "data", "lineups.json"));
+const roles = fs.readJsonSync(path.join(__dirname, 'data', 'substitutions.json'));
 const CACHE_FILE = path.join(__dirname, 'data', 'avatars-cache.json');
 const LOGS_DIR = path.join(__dirname, 'logs');
 const OUTPUT_FILE = path.join(__dirname, 'docs', 'data', 'stats.json');
@@ -34,11 +39,12 @@ function num(val) {
 function validateMap(mapData) {
   if (!mapData || !Array.isArray(mapData.players)) return { ok: false };
   if (mapData.players.length !== 10) return { ok: false };
+  if (new Set(mapData.players.map(p=>String(p.id || p.name))).size!==10) return {ok:false};
   if (mapData._warning) return { ok: false };
 
   const totalK = mapData.players.reduce((s, p) => s + (Number(p.kills) || 0), 0);
   const totalD = mapData.players.reduce((s, p) => s + (Number(p.deaths) || 0), 0);
-  if (totalK > 500 || totalD > 500) return { ok: false };
+  if (totalK <= 0 || totalD <= 0 || totalK > 500 || totalD > 500) return { ok: false };
 
   for (const p of mapData.players) {
     const k = Number(p.kills) || 0;
@@ -48,6 +54,7 @@ function validateMap(mapData) {
     const kast = num(p.kast);
     const rating = num(p.rating);
 
+    if (![k,d,a].every(v=>Number.isInteger(v) && v>=0)) return {ok:false};
     if (k > 60 || d > 60 || a > 40) return { ok: false };
     if (adr !== null && (adr < 5 || adr > 300)) return { ok: false };
     if (kast !== null && (kast < 5 || kast > 100)) return { ok: false };
@@ -78,6 +85,7 @@ async function fetchSteamAvatars(steamIds) {
 
   for (const id of steamIds) {
     const entry = cache[id];
+    if (process.env.OFFLINE) { if (entry?.avatar) result.set(id, entry.avatar); continue; }
     if (isCacheFresh(entry)) result.set(id, entry.avatar);
     else toFetch.push(id);
   }
@@ -134,7 +142,7 @@ function getRank(avgRating) {
   return { name: 'GEIMERI', color: '#ef4444', icon: 'crown' };
 }
 
-function calculateStats(matches, steamAvatars) {
+function calculateStats(matches, steamAvatars, online = false) {
   const playerMap = new Map();
   const mapStatsRaw = {};
   const recentMatches = [];
@@ -146,22 +154,17 @@ function calculateStats(matches, steamAvatars) {
     maxAdr: { value: 0, player: '', playerId: '', map: '', date: '', matchId: '' }
   };
 
-  const sortedMatches = [...matches].sort((a, b) => new Date(a.date) - new Date(b.date));
+  const sortedMatches = [...matches].sort((a, b) => online ? Number(a.matchId)-Number(b.matchId) : new Date(a.date) - new Date(b.date));
   let skippedMaps = 0;
 
   for (const match of sortedMatches) {
-    const maps = match.maps || [];
+    const maps = (match.maps || []).filter(m=>validateMap(m).ok);
+    skippedMaps += (match.maps?.length || 0) - maps.length;
+    if(!maps.length) continue;
     recentMatches.push({ matchId: match.matchId, url: match.url, date: match.date, maps: maps.map(m => m.map) });
     totalMapsPlayed += maps.length;
 
     for (const mapData of maps) {
-      const check = validateMap(mapData);
-      if (!check.ok) {
-        skippedMaps++;
-        log('warn', `Пропущена карта ${mapData.map} в матче ${match.matchId}`);
-        continue;
-      }
-
       const mapName = mapData.map || 'unknown';
       if (!mapStatsRaw[mapName]) {
         mapStatsRaw[mapName] = { matches: 0, totalKills: 0, totalDeaths: 0, ratingSum: 0, ratingCount: 0, playersMap: new Map() };
@@ -198,18 +201,18 @@ function calculateStats(matches, steamAvatars) {
 
         const adrVal = num(p.adr), kastVal = num(p.kast), ratingVal = num(p.rating);
 
-        let perf = ratingVal;
+        let perf = online ? p.onlineRating : ratingVal;
         if (perf === null) {
           const kd = d > 0 ? k / d : (k > 0 ? 2.0 : 1.0);
           let proxyRating = 0.5 + kd * 0.5;
           if (k > 15) proxyRating += (k - 15) * 0.02;
           perf = Math.min(3.0, proxyRating);
         }
-        if (perf !== null) perf = +(Number(perf).toFixed(2));
+        if (!online && perf !== null) perf = +(Number(perf).toFixed(2));
 
-        if (k <= 50 && k > records.maxKills.value) records.maxKills = { value: k, player: p.name, playerId: pid, map: mapName, date: match.date, matchId: match.matchId };
-        if (d <= 50 && d > records.maxDeaths.value) records.maxDeaths = { value: d, player: p.name, playerId: pid, map: mapName, date: match.date, matchId: match.matchId };
-        if (adrVal !== null && adrVal <= 250 && adrVal > records.maxAdr.value) records.maxAdr = { value: adrVal, player: p.name, playerId: pid, map: mapName, date: match.date, matchId: match.matchId };
+        if (k > records.maxKills.value) records.maxKills = { value: k, player: p.name, playerId: pid, map: mapName, date: match.date, matchId: match.matchId };
+        if (d > records.maxDeaths.value) records.maxDeaths = { value: d, player: p.name, playerId: pid, map: mapName, date: match.date, matchId: match.matchId };
+        if (adrVal !== null && adrVal > records.maxAdr.value) records.maxAdr = { value: adrVal, player: p.name, playerId: pid, map: mapName, date: match.date, matchId: match.matchId };
 
         if (perf !== null) {
           mapStatsRaw[mapName].ratingSum += perf;
@@ -230,10 +233,21 @@ function calculateStats(matches, steamAvatars) {
           st.history.push({ date: match.date, rating: perf });
         }
 
+        const side=lineups[match.matchId]?.[mapName];
+        const teammates=side ? mapData.players.filter(q=>String(q.id)!==pid &&
+          side.includes(String(q.id))===side.includes(pid)).map(q=>String(q.id)).sort() : undefined;
         st.matchHistory.push({
+          teammates,
           date: match.date, matchId: match.matchId, map: mapData.map,
           kills: k, deaths: d, assists: a,
-          adr: adrVal, kast: kastVal, rating: perf
+          adr: adrVal, kast: kastVal, rating: perf,
+          rounds:p.rounds_played, seriesMaps:maps.length, detail:p.detail,
+          clip:match.clips?.find(c=>c.playerId===pid && c.map===mapName),
+          ...(online ? {
+            lineup:p.lineup, opponentFactor:p.opponentFactor, version:mapData.ratingVersion} : {}),
+            role: roles[match.matchId]?.[pid]?.[mapName] ??
+              (maps.indexOf(mapData) > 0 && !maps[maps.indexOf(mapData)-1].players.some(other => other.id === p.id)
+                ? 'Вошёл в состав' : null)
         });
       }
     }
@@ -259,7 +273,11 @@ function calculateStats(matches, steamAvatars) {
     // Байесовское сглаживание (объективный рейтинг)
     const adjustedRating = p.ratingCount > 0 ? +((C * globalAvg + p.ratingSum) / (C + p.ratingCount)).toFixed(2) : null;
     
-    const rank = getRank(adjustedRating);
+    const complete=p.matchHistory.every(h=>Number.isInteger(h.rounds)&&h.rounds>0);
+    const extra = online ? onlineStats(p.matchHistory) : complete ? {
+      rounds:p.matchHistory.reduce((s,h)=>s+h.rounds,0),extended:extended(p.matchHistory)
+    } : {};
+    const rank = getRank(extra.tournamentScore ?? adjustedRating);
     const realMatches = p.matchIds ? p.matchIds.size : 0;
     
     return {
@@ -271,6 +289,7 @@ function calculateStats(matches, steamAvatars) {
       adjustedRating, // Новое поле
       avgAdr: p.adrCount > 0 ? +(p.adrSum / p.adrCount).toFixed(1) : null,
       avgKast: p.kastCount > 0 ? +(p.kastSum / p.kastCount).toFixed(1) : null,
+      ...extra,
       rankName: rank.name,
       rankColor: rank.color,
       rankIcon: rank.icon
@@ -289,7 +308,7 @@ function calculateStats(matches, steamAvatars) {
   }
 
   // Сортировка по объективному рейтингу
-  players.sort((a, b) => (b.adjustedRating || 0) - (a.adjustedRating || 0));
+  players.sort(online ? compareOnline : (a, b) => (b.adjustedRating || 0) - (a.adjustedRating || 0));
 
   const formattedMapStats = Object.entries(mapStatsRaw).map(([map, data]) => {
     const topPlayers = Array.from(data.playersMap.values()).map(pl => ({
@@ -338,9 +357,10 @@ function calculateStats(matches, steamAvatars) {
   if (formattedMapStats.length > 0) favoriteMap = { map: formattedMapStats[0].map, matches: formattedMapStats[0].matches };
 
   return {
+    ...(online ? { onlineRating: true } : {}),
     players, mapStats: formattedMapStats,
     recentMatches: recentMatches.slice(-10).reverse(),
-    totalMatches: matches.length, 
+    totalMatches: recentMatches.length, 
     records,
     funStats: { totalHours: Math.round(totalMapsPlayed * 40 / 60), totalKills: totalKillsAll, totalDeaths: totalDeathsAll },
     funFacts: { mostStable, highestPeak, lowestRating, favoriteMap }
@@ -356,6 +376,7 @@ async function main() {
     return;
   }
 
+  const seen = new Set();
   const allMatches = [];
   const tournamentsMap = new Map();
   const allSteamIds = new Set();
@@ -363,6 +384,12 @@ async function main() {
   for (const file of files) {
     try {
       const match = await fs.readJson(path.join(MATCHES_DIR, file));
+      const key = String(match.matchId);
+      if (!match.matchId || seen.has(key)) {
+        log('warn', 'Повтор или пропущен ID: ' + file);
+        continue;
+      }
+      seen.add(key);
       allMatches.push(match);
       const tName = match.tournament || 'Без турнира';
       if (!tournamentsMap.has(tName)) tournamentsMap.set(tName, []);
@@ -405,6 +432,28 @@ async function main() {
   log('info', 'Запрашиваем аватарки...');
   const steamAvatars = await fetchSteamAvatars([...allSteamIds]);
 
+  const demos=new Map();
+  for(const match of allMatches) {
+    if(!/^\d+$/.test(String(match.matchId))) continue;
+    const file=path.join(MATCHES_DIR,match.matchId+'_awpy.json');
+    const demo=await fs.pathExists(file)?await fs.readJson(file):[];
+    demos.set(match.matchId,demo);
+    const meta=path.join(__dirname,'data','highlights',match.matchId+'.json');
+    if(await fs.pathExists(meta)){
+      const clips=await fs.readJson(meta);
+      match.clips=clips.filter(c=>clipURL(c.url) && c.url.endsWith('_'+c.playerId+'.mp4') &&
+        Number.isInteger(c.round) && c.round>0 && Number.isInteger(c.kills) && c.kills>=1 && c.kills<=5 &&
+        match.maps.some(m=>m.map===c.map && m.players.some(p=>String(p.id)===c.playerId)) &&
+        demo.some(r=>r.map_name===c.map && String(r.steamid)===c.playerId && r.rounds_played>=c.round));
+    }
+    for(const map of match.maps||[]) for(const p of map.players||[]) {
+      const rows=demo.filter(d=>d.map_name===map.map && String(d.steamid)===String(p.id));
+      if(rows.length!==1 || rows[0].kills!==p.kills || rows[0].deaths!==p.deaths) continue;
+      p.detail=details(rows[0]);
+      p.rounds_played=rows[0].rounds_played;
+    }
+  }
+
   const output = {
     generatedAt: new Date().toISOString(),
     totalMatchesCount: allMatches.length,
@@ -413,7 +462,22 @@ async function main() {
   };
 
   for (const [tName, tMatches] of tournamentsMap.entries()) {
-    output.tournaments[tName] = calculateStats(tMatches, steamAvatars);
+    if (tName.trim().toLowerCase() !== 'онлайн') {
+      output.tournaments[tName] = calculateStats(tMatches, steamAvatars);
+      continue;
+    }
+    const accepted = [];
+    for (const match of tMatches) {
+      const demo = demos.get(match.matchId) ?? [];
+      if (match.maps?.length && match.maps.every(m => validateMap(m).ok && scoreMap(m, demo))) {
+        accepted.push(match);
+      } else {
+        log('warn', 'Неполные данные серии ' + match.matchId);
+      }
+    }
+    opponentPreview(accepted,lineups);
+    output.tournaments[tName] = calculateStats(accepted, steamAvatars, true);
+    output.tournaments[tName].excluded = tMatches.length - accepted.length;
   }
 
   await fs.writeJson(OUTPUT_FILE, output, { spaces: 2 });

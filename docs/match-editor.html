@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Редактор матчей GEIMERI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <style>
     :root {
       --bg-main: #0b0e14;
@@ -32,6 +32,15 @@
     .btn-save:hover { background: #059669; }
     .player-name { font-weight: 600; }
     .map-title { color: var(--accent); font-size: 1.2rem; font-weight: 700; margin: 20px 0 10px; }
+    @font-face{font-family:Open;src:url(fonts/Regular.woff)}
+    body{font-family:Open,sans-serif;background:#0d1016;padding:12px;margin:0}
+    *{box-sizing:border-box}
+    .match-header{flex-wrap:wrap;gap:14px}
+    #maps-container>div{max-width:100%;overflow:auto}
+    input[type=number],.btn{min-height:44px}
+    th:first-child,td:first-child{position:sticky;left:0;background:#171c25;max-width:140px;overflow-wrap:anywhere}
+    .btn-save{background:#2764cf}
+    @media(max-width:600px){h1{font-size:23px}.drop-zone{padding:18px}td,th{padding:6px}}
   </style>
 </head>
 <body>
@@ -40,7 +49,7 @@
     <p style="color: var(--text-muted); margin-bottom: 20px;">Исправляй баги API Cybershoke (смерти, фраги) прямо в браузере, без текстовых документов.</p>
 
     <!-- Зона загрузки -->
-    <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+    <div role="button" tabindex="0" onkeydown="if(['Enter',' '].includes(event.key))this.click()" class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
       <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
       <h3>Перетащи сюда JSON-файл матча</h3>
       <p>или нажми, чтобы выбрать файл (например, 13354491.json из папки data/matches)</p>
@@ -64,6 +73,10 @@
   </div>
 
   <script>
+    const safe=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    const drop=document.querySelector('#drop-zone');
+    drop.ondragover=e=>e.preventDefault();
+    drop.ondrop=e=>{e.preventDefault();handleFile(e.dataTransfer.files[0])};
     let currentData = null;
     let currentFileName = 'match.json';
 
@@ -97,18 +110,18 @@
         
         let rowsHtml = map.players.map((p, pIndex) => `
           <tr>
-            <td class="player-name">${p.name || 'Unknown'}</td>
-            <td><input type="number" value="${p.kills}" onchange="updateStat(${mapIndex}, ${pIndex}, 'kills', this.value)"></td>
-            <td><input type="number" value="${p.deaths}" onchange="updateStat(${mapIndex}, ${pIndex}, 'deaths', this.value)"></td>
-            <td><input type="number" value="${p.assists}" onchange="updateStat(${mapIndex}, ${pIndex}, 'assists', this.value)"></td>
-            <td><input type="number" value="${p.adr || 0}" onchange="updateStat(${mapIndex}, ${pIndex}, 'adr', this.value)"></td>
-            <td><input type="number" value="${p.kast || 0}" onchange="updateStat(${mapIndex}, ${pIndex}, 'kast', this.value)"></td>
-            <td><input type="number" step="0.01" value="${p.rating || 0}" onchange="updateStat(${mapIndex}, ${pIndex}, 'rating', this.value)"></td>
+            <td class="player-name">${safe(p.name || 'Unknown')}</td>
+            <td><input type="number" value="${Number(p.kills)}" onchange="updateStat(${mapIndex}, ${pIndex}, 'kills', this.value)"></td>
+            <td><input type="number" value="${Number(p.deaths)}" onchange="updateStat(${mapIndex}, ${pIndex}, 'deaths', this.value)"></td>
+            <td><input type="number" value="${Number(p.assists)}" onchange="updateStat(${mapIndex}, ${pIndex}, 'assists', this.value)"></td>
+            <td><input type="number" step="0.1" value="${+Number(p.adr ?? 0).toFixed(1)}" onchange="updateStat(${mapIndex}, ${pIndex}, 'adr', this.value)"></td>
+            <td><input type="number" step="0.1" value="${+Number(p.kast ?? 0).toFixed(1)}" onchange="updateStat(${mapIndex}, ${pIndex}, 'kast', this.value)"></td>
+            <td><input type="number" step="0.01" value="${+Number(p.rating ?? 0).toFixed(2)}" onchange="updateStat(${mapIndex}, ${pIndex}, 'rating', this.value)"></td>
           </tr>
         `).join('');
 
         mapDiv.innerHTML = `
-          <div class="map-title">Карта: ${map.map}</div>
+          <div class="map-title">Карта: ${safe(map.map)}</div>
           <table>
             <thead>
               <tr>
