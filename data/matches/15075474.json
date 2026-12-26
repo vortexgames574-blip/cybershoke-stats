@@ -1,0 +1,123 @@
+{
+  "matchId": "15075474",
+  "url": "https://cybershoke.net/ru/match/15075474",
+  "tournament": "25.12.2026",
+  "date": "2026-12-26T21:56:48.973Z",
+  "maps": [
+    {
+      "map": "de_dust2",
+      "players": [
+        {
+          "id": "76561198849641921",
+          "name": "suffixx",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 32,
+          "deaths": 19,
+          "assists": 6,
+          "adr": 119,
+          "kast": 79.31034851074219,
+          "rounds_played": 29
+        },
+        {
+          "id": "76561198283381727",
+          "name": "St1gmat",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 26,
+          "deaths": 18,
+          "assists": 6,
+          "adr": 98.27586364746094,
+          "kast": 82.75862121582031,
+          "rounds_played": 29
+        },
+        {
+          "id": "76561198983961745",
+          "name": "Адмирал Борщенко",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 23,
+          "deaths": 19,
+          "assists": 5,
+          "adr": 81.44827270507812,
+          "kast": 58.620689392089844,
+          "rounds_played": 29
+        },
+        {
+          "id": "76561199022192304",
+          "name": "Pizdets_tip",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 22,
+          "deaths": 25,
+          "assists": 8,
+          "adr": 87.96551513671875,
+          "kast": 65.51724243164062,
+          "rounds_played": 29
+        },
+        {
+          "id": "76561198728309900",
+          "name": "BB-00",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 21,
+          "deaths": 21,
+          "assists": 3,
+          "adr": 71.5862045288086,
+          "kast": 51.72413635253906,
+          "rounds_played": 29
+        },
+        {
+          "id": "76561199109745015",
+          "name": "q1nce_",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 19,
+          "deaths": 23,
+          "assists": 9,
+          "adr": 85.86206817626953,
+          "kast": 86.20689392089844,
+          "rounds_played": 29
+        },
+        {
+          "id": "76561198272167310",
+          "name": "Сережа.",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 18,
+          "deaths": 19,
+          "assists": 7,
+          "adr": 70.31034851074219,
+          "kast": 68.96551513671875,
+          "rounds_played": 29
+        },
+        {
+          "id": "76561198587515885",
+          "name": "RJ",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 16,
+          "deaths": 20,
+          "assists": 8,
+          "adr": 66.44827270507812,
+          "kast": 75.86206817626953,
+          "rounds_played": 29
+        },
+        {
+          "id": "76561198681103731",
+          "name": "Анальный бур",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 15,
+          "deaths": 21,
+          "assists": 5,
+          "adr": 55.31034469604492,
+          "kast": 65.51724243164062,
+          "rounds_played": 29
+        },
+        {
+          "id": "76561198064889555",
+          "name": "msn",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 12,
+          "deaths": 21,
+          "assists": 5,
+          "adr": 49,
+          "kast": 65.51724243164062,
+          "rounds_played": 29
+        }
+      ]
+    }
+  ]
+}

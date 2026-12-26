@@ -1,0 +1,123 @@
+{
+  "matchId": "15066435",
+  "url": "https://cybershoke.net/ru/match/15066435",
+  "tournament": "25.12.2026",
+  "date": "2026-12-26T21:55:46.561Z",
+  "maps": [
+    {
+      "map": "de_dust2",
+      "players": [
+        {
+          "id": "76561198146956427",
+          "name": "Tatakae",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 21,
+          "deaths": 16,
+          "assists": 6,
+          "adr": 92.625,
+          "kast": 83.33332824707031,
+          "rounds_played": 24
+        },
+        {
+          "id": "76561198843347969",
+          "name": "sandor",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 21,
+          "deaths": 16,
+          "assists": 10,
+          "adr": 101.625,
+          "kast": 79.16667175292969,
+          "rounds_played": 24
+        },
+        {
+          "id": "76561199429573030",
+          "name": "ꇙ꒒꓄",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 21,
+          "deaths": 18,
+          "assists": 5,
+          "adr": 99.125,
+          "kast": 70.83332824707031,
+          "rounds_played": 24
+        },
+        {
+          "id": "76561198090688036",
+          "name": "Kara7evich",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 20,
+          "deaths": 17,
+          "assists": 6,
+          "adr": 73.91666412353516,
+          "kast": 79.16667175292969,
+          "rounds_played": 24
+        },
+        {
+          "id": "76561198042805941",
+          "name": "PRADA_CODE",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 18,
+          "deaths": 15,
+          "assists": 2,
+          "adr": 66.625,
+          "kast": 75,
+          "rounds_played": 24
+        },
+        {
+          "id": "76561199501102473",
+          "name": "Дрысясися",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 17,
+          "deaths": 18,
+          "assists": 10,
+          "adr": 92.91666412353516,
+          "kast": 91.66667175292969,
+          "rounds_played": 24
+        },
+        {
+          "id": "76561199542530681",
+          "name": "AuraTeam",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 17,
+          "deaths": 20,
+          "assists": 5,
+          "adr": 75.83333587646484,
+          "kast": 58.33333206176758,
+          "rounds_played": 24
+        },
+        {
+          "id": "76561198130643805",
+          "name": "BRUN1WE",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 15,
+          "deaths": 17,
+          "assists": 3,
+          "adr": 59.25,
+          "kast": 66.66667175292969,
+          "rounds_played": 24
+        },
+        {
+          "id": "76561198016993317",
+          "name": "АНТОН ЮРИЧ",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 13,
+          "deaths": 20,
+          "assists": 8,
+          "adr": 67.125,
+          "kast": 70.83332824707031,
+          "rounds_played": 24
+        },
+        {
+          "id": "76561199430091221",
+          "name": "St1tch",
+          "avatar": "https://cloud.cybershoke.net/img/general/ping_green.svg",
+          "kills": 11,
+          "deaths": 18,
+          "assists": 5,
+          "adr": 60.83333206176758,
+          "kast": 66.66667175292969,
+          "rounds_played": 24
+        }
+      ]
+    }
+  ]
+}

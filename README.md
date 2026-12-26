@@ -56,7 +56,9 @@ python3 -m venv venv
 venv/bin/python -m pip install -r requirements.txt
 ```
 
-В Windows выполните `py -3.11 -m venv venv` и `venv\Scripts\python.exe -m pip install -r requirements.txt`. Имя каталога venv требуется сборщику.
+**Windows:** запустите `setup-python-windows.bat` из корня проекта. Скрипт создаст `venv` и установит зависимости парсера. Если команда `py` не найдена, установите Python 3.11 с python.org и включите Python Launcher.
+
+Сборщик автоматически ищет Python в таком порядке: переменная окружения `PYTHON`, локальное `venv`, системный `py -3`/`python` (Windows) или `python3`/`python` (Linux/macOS). Для разбора демок в найденном интерпретаторе должен быть установлен `awpy`. Если Python или `awpy` не найдены, сбор матчей со страниц CYBERSHOKE всё равно продолжается, но статистика, извлекаемая непосредственно из демок, будет недоступна.
 
 - Добавьте в `data/matches.txt` строку вида `Онлайн | https://cybershoke.net/ru/match/14908556` для нового ID. Пример уже есть в базе.
 - `npm run update` запускает сбор и пересчёт. Существующие файлы матчей пропускаются. Для локальной демки используйте `demos/ID.dem`, `ID.dem.bz2` или `ID.zip` в том же каталоге.

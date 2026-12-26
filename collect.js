@@ -4,23 +4,15 @@ import { chromium } from 'playwright';
 import fs from 'fs-extra';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { exec } from 'child_process';
-import { promisify } from 'util';
 import AdmZip from 'adm-zip';
+import { resolvePythonRunner, runDemoParser } from './python-runner.js';
 
-const execAsync = promisify(exec);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MATCHES_FILE = path.join(__dirname, 'data', 'matches.txt');
 const MATCHES_DIR = path.join(__dirname, 'data', 'matches');
 const DEMOS_DIR = path.join(__dirname, 'demos');
 const EXTRACTED_DIR = path.join(DEMOS_DIR, 'extracted');
 
-const isWin = process.platform === 'win32';
-const pythonEnv = {
-  ...process.env,
-  PYTHONIOENCODING: 'utf-8',
-  PYTHONUTF8: '1'
-};
 
 // Ультимативная функция поиска даты (ищет в сыром HTML)
 async function extractMatchDate(page) {
@@ -109,6 +101,17 @@ async function main() {
   if (lines.length === 0) return console.log('Нет ссылок в matches.txt.');
   console.log(`Найдено ${lines.length} строк для обработки.`);
 
+  // Python нужен только для разбора демок. Его отсутствие не должно
+  // останавливать сбор данных со страниц CYBERSHOKE.
+  const pythonRunner = await resolvePythonRunner(__dirname);
+  if (pythonRunner.available) {
+    const label = [pythonRunner.executable, ...pythonRunner.prefixArgs].join(' ');
+    console.log(`[Python] Используется интерпретатор: ${label} (awpy доступен).`);
+  } else {
+    console.warn(`[Python] ${pythonRunner.reason}`);
+    console.warn('[Python] Продолжаем сбор данных CYBERSHOKE без статистики из демок.');
+  }
+
   const browser = await chromium.launch(process.env.CI ? {headless:true} : { channel: 'chrome', headless: false, args: ['--start-maximized'] });
   const context = await browser.newContext({ viewport: null });
   const page = await context.newPage();
@@ -140,13 +143,7 @@ async function main() {
     const seenMapSignatures = new Set();
     let awpyJsonPath = path.join(MATCHES_DIR, `${matchId}_awpy.json`);
     
-    const pythonExe = isWin ? path.join(__dirname, 'venv', 'Scripts', 'python.exe') : path.join(__dirname, 'venv', 'bin', 'python');
     const scriptPath = path.join(__dirname, 'parse_demo.py');
-
-    if (!fs.existsSync(pythonExe)) {
-      console.error(`\n  [!] КРИТИЧЕСКАЯ ОШИБКА: Python не найден по пути: ${pythonExe}`);
-      continue;
-    }
 
     try {
       const localDemoBz2 = path.join(DEMOS_DIR, `${matchId}.dem.bz2`);
@@ -167,13 +164,11 @@ async function main() {
           console.log(`  Запускаем awpy для: ${path.basename(demoPath)}...`);
           const tempAwpyPath = path.join(MATCHES_DIR, `${matchId}_awpy_${path.basename(demoPath, '.dem')}.json`);
           
+          if (!pythonRunner.available) break;
           try {
-            const cmd = `"${pythonExe}" "${scriptPath}" "${demoPath}" "${tempAwpyPath}"`;
-            const { stdout, stderr } = await execAsync(cmd, { encoding: 'utf8', env: pythonEnv, maxBuffer: 1024 * 1024 * 10 });
-            
+            const { stdout, stderr } = await runDemoParser(pythonRunner, scriptPath, demoPath, tempAwpyPath);
             if (stdout) console.log(`    [awpy] ${stdout.trim().replace(/\n/g, '\n    [awpy] ')}`);
             if (stderr) console.error(`    [awpy error] ${stderr.trim()}`);
-            
             if (await fs.pathExists(tempAwpyPath)) {
               try {
                 const data = await fs.readJson(tempAwpyPath);
@@ -184,7 +179,7 @@ async function main() {
               }
             }
           } catch (err) {
-            console.error(`  [!] Ошибка Python:\n${err.stdout || err.message}\n${err.stderr || ''}`);
+            console.error(`  [!] Ошибка Python: ${err.stdout || err.message} ${err.stderr || ''}`);
           }
         }
 
@@ -230,21 +225,23 @@ async function main() {
                 console.log(`  Запускаем awpy для: ${path.basename(demoPath)}...`);
                 const tempAwpyPath = path.join(MATCHES_DIR, `${matchId}_awpy_${path.basename(demoPath, '.dem')}.json`);
                 
+                if (!pythonRunner.available) break;
                 try {
-                  const cmd = `"${pythonExe}" "${scriptPath}" "${demoPath}" "${tempAwpyPath}"`;
-                  const { stdout, stderr } = await execAsync(cmd, { encoding: 'utf8', env: pythonEnv, maxBuffer: 1024 * 1024 * 10 });
-                  
+                  const { stdout, stderr } = await runDemoParser(pythonRunner, scriptPath, demoPath, tempAwpyPath);
                   if (stdout) console.log(`    [awpy] ${stdout.trim().replace(/\n/g, '\n    [awpy] ')}`);
                   if (stderr) console.error(`    [awpy error] ${stderr.trim()}`);
-                  
                   if (await fs.pathExists(tempAwpyPath)) {
                     try {
                       const data = await fs.readJson(tempAwpyPath);
                       if (Array.isArray(data)) combinedAwpyDataDownload.push(...data);
                       await fs.remove(tempAwpyPath);
-                    } catch (e) {}
+                    } catch (e) {
+                      console.error(`  [!] Ошибка чтения JSON от awpy: ${e.message}`);
+                    }
                   }
-                } catch (err) {}
+                } catch (err) {
+                  console.error(`  [!] Ошибка Python: ${err.stdout || err.message} ${err.stderr || ''}`);
+                }
               }
               
               if (combinedAwpyDataDownload.length > 0) {

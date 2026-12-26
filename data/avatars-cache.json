@@ -138,5 +138,17 @@
   "76561198332241457": {
     "avatar": "https://avatars.fastly.steamstatic.com/fe5e552bfe83f2905bed886842d93b226d87a512_medium.jpg",
     "updatedAt": 1797927657783
+  },
+  "76561199501102473": {
+    "avatar": "https://avatars.fastly.steamstatic.com/f7ce9cdf1cbe99066c2fdcd8fdb5b4979b1b373c_medium.jpg",
+    "updatedAt": 1798322272927
+  },
+  "76561199429573030": {
+    "avatar": "https://avatars.fastly.steamstatic.com/717781d89be1663aa16f9e442362f95cf0b6c16b_medium.jpg",
+    "updatedAt": 1798322273440
+  },
+  "76561199430091221": {
+    "avatar": "https://avatars.fastly.steamstatic.com/4698012d960ab6a2d0bd69cd55c789067c8ef558_medium.jpg",
+    "updatedAt": 1798322273962
   }
 }
