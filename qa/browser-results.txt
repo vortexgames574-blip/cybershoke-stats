@@ -1,0 +1,6 @@
+{'tabs': 894, 'maps': 72, 'clipsTested': 41, 'orders': 80}
+storage, JSON fallback, 503 OK
+320 charts, downloads, clipboard, lobby OK
+390 charts, downloads, clipboard, lobby OK
+1440 charts, downloads, clipboard, lobby OK
+offline OK []

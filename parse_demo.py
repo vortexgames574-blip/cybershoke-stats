@@ -19,8 +19,17 @@ def main():
     try:
         print(f"Запуск парсинга awpy для: {os.path.basename(dem_path)}")
         
-        demo = Demo(dem_path)
-        demo.load("kills", "stats")
+        import bz2, shutil, tempfile
+        with tempfile.TemporaryDirectory() as work:
+            with open(dem_path,'rb') as raw:
+                compressed = raw.read(3)==b'BZh'
+            if compressed:
+                unpacked=os.path.join(work,'match.dem')
+                with bz2.open(dem_path,'rb') as src, open(unpacked,'wb') as dst:
+                    shutil.copyfileobj(src,dst)
+                dem_path=unpacked
+            demo = Demo(dem_path)
+            demo.load("kills", "stats")
 
         map_name = demo.header.get("map_name", "unknown_map")
         players_list = []

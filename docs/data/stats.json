@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T22:09:11.731Z",
+  "generatedAt": "2026-12-26T22:13:21.105Z",
   "totalMatchesCount": 56,
   "allMatches": [
     {
@@ -23348,7 +23348,18 @@
           "rankName": "GEIMERI",
           "rankColor": "#ef4444",
           "rankIcon": "crown",
-          "displayName": "suffixx"
+          "displayName": "suffixx",
+          "extra": {
+            "double": 129,
+            "triple": 70,
+            "v1": 18,
+            "v2": 9,
+            "traded": 38,
+            "flashes": 338,
+            "blindTime": 847.3585681915283,
+            "perFlash": 0.9556213017751479,
+            "tradeRate": 10.951008645533141
+          }
         },
         {
           "id": "76561198843347969",
@@ -24410,7 +24421,18 @@
           "rankName": "GEIMERI",
           "rankColor": "#ef4444",
           "rankIcon": "crown",
-          "displayName": "sandor"
+          "displayName": "sandor",
+          "extra": {
+            "double": 114,
+            "triple": 33,
+            "v1": 10,
+            "v2": 8,
+            "traded": 70,
+            "flashes": 186,
+            "blindTime": 346.37501096725464,
+            "perFlash": 0.7150537634408602,
+            "tradeRate": 19.02173913043478
+          }
         },
         {
           "id": "76561198053530322",
@@ -25470,7 +25492,18 @@
           "rankName": "GEIMERI",
           "rankColor": "#ef4444",
           "rankIcon": "crown",
-          "displayName": "ZAZA_"
+          "displayName": "ZAZA_",
+          "extra": {
+            "double": 100,
+            "triple": 50,
+            "v1": 11,
+            "v2": 2,
+            "traded": 72,
+            "flashes": 210,
+            "blindTime": 397.7255389094353,
+            "perFlash": 0.719047619047619,
+            "tradeRate": 17.955112219451372
+          }
         },
         {
           "id": "76561199542530681",
@@ -26497,7 +26530,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "AuraTeam"
+          "displayName": "AuraTeam",
+          "extra": {
+            "double": 90,
+            "triple": 43,
+            "v1": 7,
+            "v2": 2,
+            "traded": 86,
+            "flashes": 497,
+            "blindTime": 938.142258644104,
+            "perFlash": 0.7686116700201208,
+            "tradeRate": 19.953596287703018
+          }
         },
         {
           "id": "76561199109745015",
@@ -27749,7 +27793,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "q1nce_"
+          "displayName": "q1nce_",
+          "extra": {
+            "double": 112,
+            "triple": 44,
+            "v1": 12,
+            "v2": 7,
+            "traded": 61,
+            "flashes": 434,
+            "blindTime": 1054.678876876831,
+            "perFlash": 0.9815668202764977,
+            "tradeRate": 11.233885819521179
+          }
         },
         {
           "id": "76561198872139873",
@@ -28140,7 +28195,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "1lpk"
+          "displayName": "1lpk",
+          "extra": {
+            "double": 39,
+            "triple": 8,
+            "v1": 4,
+            "v2": 6,
+            "traded": 18,
+            "flashes": 84,
+            "blindTime": 126.92410159111023,
+            "perFlash": 0.6428571428571429,
+            "tradeRate": 13.432835820895523
+          }
         },
         {
           "id": "76561198054507577",
@@ -28942,7 +29008,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "kvsmstr"
+          "displayName": "kvsmstr",
+          "extra": {
+            "double": 73,
+            "triple": 33,
+            "v1": 9,
+            "v2": 5,
+            "traded": 66,
+            "flashes": 250,
+            "blindTime": 572.1731181144714,
+            "perFlash": 0.804,
+            "tradeRate": 21.639344262295083
+          }
         },
         {
           "id": "76561199417613918",
@@ -29744,7 +29821,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "ЯнаЦист"
+          "displayName": "ЯнаЦист",
+          "extra": {
+            "double": 65,
+            "triple": 20,
+            "v1": 6,
+            "v2": 4,
+            "traded": 39,
+            "flashes": 147,
+            "blindTime": 369.90597581863403,
+            "perFlash": 0.8639455782312925,
+            "tradeRate": 13.928571428571429
+          }
         },
         {
           "id": "76561198283381727",
@@ -30922,7 +31010,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "St1gmat"
+          "displayName": "St1gmat",
+          "extra": {
+            "double": 108,
+            "triple": 36,
+            "v1": 7,
+            "v2": 6,
+            "traded": 73,
+            "flashes": 166,
+            "blindTime": 397.7285096049309,
+            "perFlash": 0.927710843373494,
+            "tradeRate": 14.541832669322709
+          }
         },
         {
           "id": "76561199467682493",
@@ -31143,7 +31242,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "Господин Босс"
+          "displayName": "Господин Босс",
+          "extra": {
+            "double": 18,
+            "triple": 6,
+            "v1": 0,
+            "v2": 1,
+            "traded": 7,
+            "flashes": 6,
+            "blindTime": 4.73393440246582,
+            "perFlash": 0.16666666666666666,
+            "tradeRate": 12.068965517241379
+          }
         },
         {
           "id": "76561198146956427",
@@ -31899,7 +32009,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "Tatakae"
+          "displayName": "Tatakae",
+          "extra": {
+            "double": 56,
+            "triple": 22,
+            "v1": 6,
+            "v2": 3,
+            "traded": 40,
+            "flashes": 116,
+            "blindTime": 263.2438087463379,
+            "perFlash": 0.8103448275862069,
+            "tradeRate": 14.652014652014651
+          }
         },
         {
           "id": "76561198332241457",
@@ -32317,7 +32438,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "demych"
+          "displayName": "demych",
+          "extra": {
+            "double": 29,
+            "triple": 11,
+            "v1": 4,
+            "v2": 1,
+            "traded": 31,
+            "flashes": 53,
+            "blindTime": 132.62918376922607,
+            "perFlash": 1.0754716981132075,
+            "tradeRate": 19.49685534591195
+          }
         },
         {
           "id": "76561198090688036",
@@ -33549,7 +33681,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Kara7evich"
+          "displayName": "Kara7evich",
+          "extra": {
+            "double": 103,
+            "triple": 34,
+            "v1": 10,
+            "v2": 5,
+            "traded": 64,
+            "flashes": 462,
+            "blindTime": 1184.232530117035,
+            "perFlash": 0.9199134199134199,
+            "tradeRate": 11.873840445269016
+          }
         },
         {
           "id": "76561198059120185",
@@ -34004,7 +34147,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Instructor"
+          "displayName": "Instructor",
+          "extra": {
+            "double": 26,
+            "triple": 12,
+            "v1": 5,
+            "v2": 4,
+            "traded": 27,
+            "flashes": 127,
+            "blindTime": 239.39056622982025,
+            "perFlash": 0.7322834645669292,
+            "tradeRate": 16.56441717791411
+          }
         },
         {
           "id": "76561199501102473",
@@ -34259,7 +34413,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Дрысясися"
+          "displayName": "Дрысясися",
+          "extra": {
+            "double": 18,
+            "triple": 7,
+            "v1": 1,
+            "v2": 1,
+            "traded": 14,
+            "flashes": 50,
+            "blindTime": 77.85332417488098,
+            "perFlash": 0.88,
+            "tradeRate": 15.053763440860216
+          }
         },
         {
           "id": "76561199022192304",
@@ -35394,7 +35559,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Pizdets_tip"
+          "displayName": "Pizdets_tip",
+          "extra": {
+            "double": 89,
+            "triple": 31,
+            "v1": 6,
+            "v2": 3,
+            "traded": 88,
+            "flashes": 173,
+            "blindTime": 273.25299322605133,
+            "perFlash": 0.653179190751445,
+            "tradeRate": 16.89059500959693
+          }
         },
         {
           "id": "76561199429573030",
@@ -35649,7 +35825,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "ꇙ꒒꓄"
+          "displayName": "ꇙ꒒꓄",
+          "extra": {
+            "double": 25,
+            "triple": 4,
+            "v1": 3,
+            "v2": 0,
+            "traded": 14,
+            "flashes": 19,
+            "blindTime": 30.200405597686768,
+            "perFlash": 0.8947368421052632,
+            "tradeRate": 14.893617021276595
+          }
         },
         {
           "id": "76561198128494347",
@@ -35870,7 +36057,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Игрок"
+          "displayName": "Игрок",
+          "extra": {
+            "double": 10,
+            "triple": 2,
+            "v1": 1,
+            "v2": 0,
+            "traded": 9,
+            "flashes": 10,
+            "blindTime": 8.528928637504578,
+            "perFlash": 0.5,
+            "tradeRate": 16.071428571428573
+          }
         },
         {
           "id": "76561198210127765",
@@ -36091,7 +36289,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "blackpolosa"
+          "displayName": "blackpolosa",
+          "extra": {
+            "double": 8,
+            "triple": 6,
+            "v1": 2,
+            "v2": 0,
+            "traded": 11,
+            "flashes": 16,
+            "blindTime": 36.636900901794434,
+            "perFlash": 0.8125,
+            "tradeRate": 14.473684210526315
+          }
         },
         {
           "id": "76561198394184895",
@@ -36901,7 +37110,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "muts1"
+          "displayName": "muts1",
+          "extra": {
+            "double": 48,
+            "triple": 15,
+            "v1": 5,
+            "v2": 2,
+            "traded": 53,
+            "flashes": 121,
+            "blindTime": 264.99735087156296,
+            "perFlash": 0.9173553719008265,
+            "tradeRate": 16.012084592145015
+          }
         },
         {
           "id": "76561198983961745",
@@ -37968,7 +38188,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Адмирал Борщенко"
+          "displayName": "Адмирал Борщенко",
+          "extra": {
+            "double": 92,
+            "triple": 19,
+            "v1": 3,
+            "v2": 4,
+            "traded": 54,
+            "flashes": 125,
+            "blindTime": 281.495871424675,
+            "perFlash": 1.008,
+            "tradeRate": 11.842105263157896
+          }
         },
         {
           "id": "76561198042805941",
@@ -39137,7 +39368,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "PRADA_CODE"
+          "displayName": "PRADA_CODE",
+          "extra": {
+            "double": 82,
+            "triple": 17,
+            "v1": 6,
+            "v2": 2,
+            "traded": 88,
+            "flashes": 427,
+            "blindTime": 1041.1338472366333,
+            "perFlash": 1.0117096018735363,
+            "tradeRate": 16.6351606805293
+          }
         },
         {
           "id": "76561198015424675",
@@ -39494,7 +39736,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "tolya800x600"
+          "displayName": "tolya800x600",
+          "extra": {
+            "double": 24,
+            "triple": 6,
+            "v1": 0,
+            "v2": 1,
+            "traded": 25,
+            "flashes": 29,
+            "blindTime": 43.7950354218483,
+            "perFlash": 0.5862068965517241,
+            "tradeRate": 16.556291390728475
+          }
         },
         {
           "id": "76561198728309900",
@@ -40363,7 +40616,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "BB-00"
+          "displayName": "BB-00",
+          "extra": {
+            "double": 60,
+            "triple": 15,
+            "v1": 8,
+            "v2": 0,
+            "traded": 55,
+            "flashes": 70,
+            "blindTime": 164.4119272828102,
+            "perFlash": 0.8714285714285714,
+            "tradeRate": 14.55026455026455
+          }
         },
         {
           "id": "76561198197222927",
@@ -40824,7 +41088,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "goodipAN"
+          "displayName": "goodipAN",
+          "extra": {
+            "double": 22,
+            "triple": 6,
+            "v1": 2,
+            "v2": 0,
+            "traded": 41,
+            "flashes": 173,
+            "blindTime": 366.8682584762573,
+            "perFlash": 0.815028901734104,
+            "tradeRate": 24.2603550295858
+          }
         },
         {
           "id": "76561198016993317",
@@ -41483,7 +41758,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "АНТОН ЮРИЧ"
+          "displayName": "АНТОН ЮРИЧ",
+          "extra": {
+            "double": 48,
+            "triple": 7,
+            "v1": 5,
+            "v2": 0,
+            "traded": 63,
+            "flashes": 74,
+            "blindTime": 169.31230917572975,
+            "perFlash": 0.9594594594594594,
+            "tradeRate": 22.419928825622776
+          }
         },
         {
           "id": "76561198984765872",
@@ -42218,7 +42504,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "molodoiebatel"
+          "displayName": "molodoiebatel",
+          "extra": {
+            "double": 38,
+            "triple": 11,
+            "v1": 2,
+            "v2": 0,
+            "traded": 45,
+            "flashes": 183,
+            "blindTime": 437.5404411032796,
+            "perFlash": 0.9289617486338798,
+            "tradeRate": 16.423357664233578
+          }
         },
         {
           "id": "76561199144510024",
@@ -43169,7 +43466,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "63dealer"
+          "displayName": "63dealer",
+          "extra": {
+            "double": 58,
+            "triple": 16,
+            "v1": 4,
+            "v2": 3,
+            "traded": 63,
+            "flashes": 183,
+            "blindTime": 372.60706305503845,
+            "perFlash": 0.819672131147541,
+            "tradeRate": 15.29126213592233
+          }
         },
         {
           "id": "76561198158360502",
@@ -44059,7 +44367,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "✪ AlikD*ck ✪"
+          "displayName": "✪ AlikD*ck ✪",
+          "extra": {
+            "double": 49,
+            "triple": 10,
+            "v1": 4,
+            "v2": 4,
+            "traded": 76,
+            "flashes": 22,
+            "blindTime": 39.57330250740051,
+            "perFlash": 0.6363636363636364,
+            "tradeRate": 20.159151193633953
+          }
         },
         {
           "id": "76561199430091221",
@@ -44314,7 +44633,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "St1tch"
+          "displayName": "St1tch",
+          "extra": {
+            "double": 17,
+            "triple": 2,
+            "v1": 1,
+            "v2": 0,
+            "traded": 23,
+            "flashes": 25,
+            "blindTime": 54.846503376960754,
+            "perFlash": 0.96,
+            "tradeRate": 22.33009708737864
+          }
         },
         {
           "id": "76561198818222401",
@@ -44535,7 +44865,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Ilonmax8"
+          "displayName": "Ilonmax8",
+          "extra": {
+            "double": 6,
+            "triple": 3,
+            "v1": 1,
+            "v2": 1,
+            "traded": 11,
+            "flashes": 29,
+            "blindTime": 51.058743715286255,
+            "perFlash": 0.5862068965517241,
+            "tradeRate": 13.580246913580247
+          }
         },
         {
           "id": "76561199210250164",
@@ -45440,7 +45781,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "so1sloow"
+          "displayName": "so1sloow",
+          "extra": {
+            "double": 49,
+            "triple": 10,
+            "v1": 4,
+            "v2": 3,
+            "traded": 54,
+            "flashes": 103,
+            "blindTime": 192.95126867294312,
+            "perFlash": 0.9514563106796117,
+            "tradeRate": 14.361702127659575
+          }
         },
         {
           "id": "76561198272167310",
@@ -46759,7 +47111,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Сережа."
+          "displayName": "Сережа.",
+          "extra": {
+            "double": 77,
+            "triple": 7,
+            "v1": 4,
+            "v2": 1,
+            "traded": 106,
+            "flashes": 132,
+            "blindTime": 246.20295482873917,
+            "perFlash": 0.8939393939393939,
+            "tradeRate": 17.99660441426146
+          }
         },
         {
           "id": "76561198587515885",
@@ -47526,7 +47889,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "RJ"
+          "displayName": "RJ",
+          "extra": {
+            "double": 42,
+            "triple": 9,
+            "v1": 5,
+            "v2": 1,
+            "traded": 56,
+            "flashes": 91,
+            "blindTime": 185.08285796642303,
+            "perFlash": 0.8021978021978022,
+            "tradeRate": 15.258855585831062
+          }
         },
         {
           "id": "76561198130643805",
@@ -48397,7 +48771,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "BRUN1WE"
+          "displayName": "BRUN1WE",
+          "extra": {
+            "double": 39,
+            "triple": 6,
+            "v1": 4,
+            "v2": 2,
+            "traded": 63,
+            "flashes": 36,
+            "blindTime": 58.31752401590347,
+            "perFlash": 0.6944444444444444,
+            "tradeRate": 18.694362017804153
+          }
         },
         {
           "id": "76561198064889555",
@@ -49252,7 +49637,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "msn"
+          "displayName": "msn",
+          "extra": {
+            "double": 31,
+            "triple": 7,
+            "v1": 1,
+            "v2": 2,
+            "traded": 55,
+            "flashes": 103,
+            "blindTime": 172.3596814274788,
+            "perFlash": 0.7572815533980582,
+            "tradeRate": 16.176470588235293
+          }
         },
         {
           "id": "76561199482946683",
@@ -49776,7 +50172,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "Oleg123"
+          "displayName": "Oleg123",
+          "extra": {
+            "double": 12,
+            "triple": 3,
+            "v1": 1,
+            "v2": 0,
+            "traded": 49,
+            "flashes": 40,
+            "blindTime": 62.27853322029114,
+            "perFlash": 0.8,
+            "tradeRate": 22.897196261682243
+          }
         },
         {
           "id": "76561198681103731",
@@ -50845,7 +51252,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "Анальный бур"
+          "displayName": "Анальный бур",
+          "extra": {
+            "double": 37,
+            "triple": 3,
+            "v1": 6,
+            "v2": 0,
+            "traded": 90,
+            "flashes": 61,
+            "blindTime": 106.76949316263199,
+            "perFlash": 0.7049180327868853,
+            "tradeRate": 19.271948608137045
+          }
         }
       ],
       "mapStats": [
@@ -53931,7 +54349,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "ЯнаЦист"
+          "displayName": "ЯнаЦист",
+          "extra": {
+            "double": 22,
+            "triple": 3,
+            "v1": 3,
+            "v2": 1,
+            "traded": 11,
+            "flashes": 34,
+            "blindTime": 86.24125409126282,
+            "perFlash": 0.9117647058823529,
+            "tradeRate": 21.153846153846153
+          }
         },
         {
           "id": "76561198053530322",
@@ -54152,7 +54581,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "ZAZA_"
+          "displayName": "ZAZA_",
+          "extra": {
+            "double": 13,
+            "triple": 11,
+            "v1": 0,
+            "v2": 0,
+            "traded": 11,
+            "flashes": 41,
+            "blindTime": 72.25040197372437,
+            "perFlash": 0.8048780487804879,
+            "tradeRate": 19.642857142857142
+          }
         },
         {
           "id": "76561198872139873",
@@ -54373,7 +54813,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "1lpk"
+          "displayName": "1lpk",
+          "extra": {
+            "double": 23,
+            "triple": 2,
+            "v1": 2,
+            "v2": 0,
+            "traded": 6,
+            "flashes": 31,
+            "blindTime": 45.30879092216492,
+            "perFlash": 0.5806451612903226,
+            "tradeRate": 10.909090909090908
+          }
         },
         {
           "id": "76561199542530681",
@@ -54594,7 +55045,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "AuraTeam"
+          "displayName": "AuraTeam",
+          "extra": {
+            "double": 22,
+            "triple": 8,
+            "v1": 0,
+            "v2": 0,
+            "traded": 17,
+            "flashes": 72,
+            "blindTime": 121.42616271972656,
+            "perFlash": 0.7083333333333334,
+            "tradeRate": 26.153846153846153
+          }
         },
         {
           "id": "76561198054507577",
@@ -54815,7 +55277,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "kvsmstr"
+          "displayName": "kvsmstr",
+          "extra": {
+            "double": 18,
+            "triple": 5,
+            "v1": 1,
+            "v2": 2,
+            "traded": 13,
+            "flashes": 30,
+            "blindTime": 53.93230390548706,
+            "perFlash": 0.7,
+            "tradeRate": 22.033898305084747
+          }
         },
         {
           "id": "76561199467682493",
@@ -55036,7 +55509,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "Господин Босс"
+          "displayName": "Господин Босс",
+          "extra": {
+            "double": 18,
+            "triple": 6,
+            "v1": 0,
+            "v2": 1,
+            "traded": 7,
+            "flashes": 6,
+            "blindTime": 4.73393440246582,
+            "perFlash": 0.16666666666666666,
+            "tradeRate": 12.068965517241379
+          }
         },
         {
           "id": "76561199109745015",
@@ -55257,7 +55741,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "q1nce_"
+          "displayName": "q1nce_",
+          "extra": {
+            "double": 13,
+            "triple": 8,
+            "v1": 1,
+            "v2": 2,
+            "traded": 5,
+            "flashes": 69,
+            "blindTime": 176.72600555419922,
+            "perFlash": 0.8985507246376812,
+            "tradeRate": 6.578947368421052
+          }
         },
         {
           "id": "76561198283381727",
@@ -55478,7 +55973,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "St1gmat"
+          "displayName": "St1gmat",
+          "extra": {
+            "double": 15,
+            "triple": 3,
+            "v1": 1,
+            "v2": 1,
+            "traded": 12,
+            "flashes": 16,
+            "blindTime": 19.050989031791687,
+            "perFlash": 0.5625,
+            "tradeRate": 19.047619047619047
+          }
         },
         {
           "id": "76561198090688036",
@@ -55699,7 +56205,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Kara7evich"
+          "displayName": "Kara7evich",
+          "extra": {
+            "double": 12,
+            "triple": 2,
+            "v1": 3,
+            "v2": 0,
+            "traded": 9,
+            "flashes": 52,
+            "blindTime": 138.07551765441895,
+            "perFlash": 0.9615384615384616,
+            "tradeRate": 11.39240506329114
+          }
         },
         {
           "id": "76561199022192304",
@@ -55920,7 +56437,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Pizdets_tip"
+          "displayName": "Pizdets_tip",
+          "extra": {
+            "double": 14,
+            "triple": 4,
+            "v1": 1,
+            "v2": 0,
+            "traded": 15,
+            "flashes": 22,
+            "blindTime": 58.55526924133301,
+            "perFlash": 1,
+            "tradeRate": 18.51851851851852
+          }
         },
         {
           "id": "76561198128494347",
@@ -56141,7 +56669,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Игрок"
+          "displayName": "Игрок",
+          "extra": {
+            "double": 10,
+            "triple": 2,
+            "v1": 1,
+            "v2": 0,
+            "traded": 9,
+            "flashes": 10,
+            "blindTime": 8.528928637504578,
+            "perFlash": 0.5,
+            "tradeRate": 16.071428571428573
+          }
         },
         {
           "id": "76561198210127765",
@@ -56362,7 +56901,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "blackpolosa"
+          "displayName": "blackpolosa",
+          "extra": {
+            "double": 8,
+            "triple": 6,
+            "v1": 2,
+            "v2": 0,
+            "traded": 11,
+            "flashes": 16,
+            "blindTime": 36.636900901794434,
+            "perFlash": 0.8125,
+            "tradeRate": 14.473684210526315
+          }
         },
         {
           "id": "76561198042805941",
@@ -56583,7 +57133,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "PRADA_CODE"
+          "displayName": "PRADA_CODE",
+          "extra": {
+            "double": 12,
+            "triple": 2,
+            "v1": 0,
+            "v2": 1,
+            "traded": 12,
+            "flashes": 52,
+            "blindTime": 136.11507320404053,
+            "perFlash": 0.9423076923076923,
+            "tradeRate": 15.584415584415584
+          }
         },
         {
           "id": "76561199210250164",
@@ -56804,7 +57365,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "s1slw"
+          "displayName": "s1slw",
+          "extra": {
+            "double": 8,
+            "triple": 1,
+            "v1": 1,
+            "v2": 1,
+            "traded": 10,
+            "flashes": 29,
+            "blindTime": 44.28540849685669,
+            "perFlash": 0.7586206896551724,
+            "tradeRate": 16.39344262295082
+          }
         },
         {
           "id": "76561198272167310",
@@ -57025,7 +57597,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Изумительные Брючки."
+          "displayName": "Изумительные Брючки.",
+          "extra": {
+            "double": 12,
+            "triple": 2,
+            "v1": 0,
+            "v2": 0,
+            "traded": 7,
+            "flashes": 11,
+            "blindTime": 9.596171498298645,
+            "perFlash": 0.36363636363636365,
+            "tradeRate": 8.860759493670885
+          }
         },
         {
           "id": "76561198015424675",
@@ -57246,7 +57829,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "tolya800x600"
+          "displayName": "tolya800x600",
+          "extra": {
+            "double": 10,
+            "triple": 3,
+            "v1": 0,
+            "v2": 1,
+            "traded": 13,
+            "flashes": 7,
+            "blindTime": 18.6338170170784,
+            "perFlash": 1,
+            "tradeRate": 15.116279069767442
+          }
         },
         {
           "id": "76561198728309900",
@@ -57467,7 +58061,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "BB-00"
+          "displayName": "BB-00",
+          "extra": {
+            "double": 12,
+            "triple": 0,
+            "v1": 1,
+            "v2": 0,
+            "traded": 18,
+            "flashes": 6,
+            "blindTime": 5.693902492523193,
+            "perFlash": 0.3333333333333333,
+            "tradeRate": 21.428571428571427
+          }
         },
         {
           "id": "76561198681103731",
@@ -57688,7 +58293,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Анальный бур"
+          "displayName": "Анальный бур",
+          "extra": {
+            "double": 7,
+            "triple": 0,
+            "v1": 1,
+            "v2": 0,
+            "traded": 17,
+            "flashes": 19,
+            "blindTime": 15.803963661193848,
+            "perFlash": 0.3157894736842105,
+            "tradeRate": 26.5625
+          }
         },
         {
           "id": "76561198818222401",
@@ -57909,7 +58525,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Ilonmax8"
+          "displayName": "Ilonmax8",
+          "extra": {
+            "double": 6,
+            "triple": 3,
+            "v1": 1,
+            "v2": 1,
+            "traded": 11,
+            "flashes": 29,
+            "blindTime": 51.058743715286255,
+            "perFlash": 0.5862068965517241,
+            "tradeRate": 13.580246913580247
+          }
         },
         {
           "id": "76561199482946683",
@@ -58130,7 +58757,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "Oleg123"
+          "displayName": "Oleg123",
+          "extra": {
+            "double": 6,
+            "triple": 0,
+            "v1": 1,
+            "v2": 0,
+            "traded": 21,
+            "flashes": 13,
+            "blindTime": 27.1484158039093,
+            "perFlash": 1,
+            "tradeRate": 25
+          }
         }
       ],
       "mapStats": [
@@ -59529,7 +60167,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "suffixx"
+          "displayName": "suffixx",
+          "extra": {
+            "double": 19,
+            "triple": 7,
+            "v1": 3,
+            "v2": 1,
+            "traded": 8,
+            "flashes": 43,
+            "blindTime": 90.81678771972656,
+            "perFlash": 0.7441860465116279,
+            "tradeRate": 14.814814814814815
+          }
         },
         {
           "id": "76561199109745015",
@@ -59716,7 +60365,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "q1nce_"
+          "displayName": "q1nce_",
+          "extra": {
+            "double": 17,
+            "triple": 7,
+            "v1": 3,
+            "v2": 1,
+            "traded": 15,
+            "flashes": 56,
+            "blindTime": 156.93809509277344,
+            "perFlash": 1.0892857142857142,
+            "tradeRate": 19.23076923076923
+          }
         },
         {
           "id": "76561198843347969",
@@ -59937,7 +60597,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "sandor"
+          "displayName": "sandor",
+          "extra": {
+            "double": 21,
+            "triple": 4,
+            "v1": 3,
+            "v2": 2,
+            "traded": 12,
+            "flashes": 29,
+            "blindTime": 46.9649760723114,
+            "perFlash": 0.6551724137931034,
+            "tradeRate": 19.35483870967742
+          }
         },
         {
           "id": "76561198053530322",
@@ -60124,7 +60795,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "ZAZA_"
+          "displayName": "ZAZA_",
+          "extra": {
+            "double": 15,
+            "triple": 8,
+            "v1": 1,
+            "v2": 1,
+            "traded": 12,
+            "flashes": 45,
+            "blindTime": 76.335205078125,
+            "perFlash": 0.6,
+            "tradeRate": 16.438356164383563
+          }
         },
         {
           "id": "76561198872139873",
@@ -60345,7 +61027,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "1lpk"
+          "displayName": "1lpk",
+          "extra": {
+            "double": 16,
+            "triple": 6,
+            "v1": 2,
+            "v2": 6,
+            "traded": 12,
+            "flashes": 53,
+            "blindTime": 81.61531066894531,
+            "perFlash": 0.6792452830188679,
+            "tradeRate": 15.189873417721518
+          }
         },
         {
           "id": "76561198054507577",
@@ -60566,7 +61259,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "kvsmstr"
+          "displayName": "kvsmstr",
+          "extra": {
+            "double": 18,
+            "triple": 4,
+            "v1": 2,
+            "v2": 1,
+            "traded": 12,
+            "flashes": 76,
+            "blindTime": 165.7140655517578,
+            "perFlash": 0.7631578947368421,
+            "tradeRate": 17.142857142857142
+          }
         },
         {
           "id": "76561198090688036",
@@ -60787,7 +61491,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Kara7evich"
+          "displayName": "Kara7evich",
+          "extra": {
+            "double": 18,
+            "triple": 7,
+            "v1": 0,
+            "v2": 0,
+            "traded": 11,
+            "flashes": 64,
+            "blindTime": 186.273756980896,
+            "perFlash": 0.875,
+            "tradeRate": 12.64367816091954
+          }
         },
         {
           "id": "76561199022192304",
@@ -60974,7 +61689,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Pizdets_tip"
+          "displayName": "Pizdets_tip",
+          "extra": {
+            "double": 12,
+            "triple": 5,
+            "v1": 0,
+            "v2": 0,
+            "traded": 12,
+            "flashes": 31,
+            "blindTime": 28.9597225189209,
+            "perFlash": 0.4838709677419355,
+            "tradeRate": 19.047619047619047
+          }
         },
         {
           "id": "76561198283381727",
@@ -61195,7 +61921,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "St1gmat"
+          "displayName": "St1gmat",
+          "extra": {
+            "double": 7,
+            "triple": 7,
+            "v1": 0,
+            "v2": 0,
+            "traded": 11,
+            "flashes": 14,
+            "blindTime": 27.02793425321579,
+            "perFlash": 1.1428571428571428,
+            "tradeRate": 15.714285714285714
+          }
         },
         {
           "id": "76561199542530681",
@@ -61416,7 +62153,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "AuraTeam"
+          "displayName": "AuraTeam",
+          "extra": {
+            "double": 16,
+            "triple": 4,
+            "v1": 2,
+            "v2": 0,
+            "traded": 21,
+            "flashes": 95,
+            "blindTime": 167.68436336517334,
+            "perFlash": 0.6421052631578947,
+            "tradeRate": 22.105263157894736
+          }
         },
         {
           "id": "76561198015424675",
@@ -61603,7 +62351,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "tolya800x600"
+          "displayName": "tolya800x600",
+          "extra": {
+            "double": 14,
+            "triple": 3,
+            "v1": 0,
+            "v2": 0,
+            "traded": 12,
+            "flashes": 22,
+            "blindTime": 25.161218404769897,
+            "perFlash": 0.45454545454545453,
+            "tradeRate": 18.46153846153846
+          }
         },
         {
           "id": "76561198983961745",
@@ -61756,7 +62515,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Адмирал Борщенко"
+          "displayName": "Адмирал Борщенко",
+          "extra": {
+            "double": 7,
+            "triple": 4,
+            "v1": 1,
+            "v2": 0,
+            "traded": 9,
+            "flashes": 16,
+            "blindTime": 32.16282784938812,
+            "perFlash": 1.0625,
+            "tradeRate": 14.285714285714286
+          }
         },
         {
           "id": "76561199482946683",
@@ -61841,7 +62611,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Oleg123"
+          "displayName": "Oleg123",
+          "extra": {
+            "double": 3,
+            "triple": 0,
+            "v1": 0,
+            "v2": 0,
+            "traded": 6,
+            "flashes": 3,
+            "blindTime": 1.938520908355713,
+            "perFlash": 0.3333333333333333,
+            "tradeRate": 27.272727272727273
+          }
         },
         {
           "id": "76561199144510024",
@@ -62028,7 +62809,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "63dealer"
+          "displayName": "63dealer",
+          "extra": {
+            "double": 10,
+            "triple": 2,
+            "v1": 0,
+            "v2": 0,
+            "traded": 7,
+            "flashes": 30,
+            "blindTime": 95.45233917236328,
+            "perFlash": 1.1333333333333333,
+            "tradeRate": 10
+          }
         },
         {
           "id": "76561198158360502",
@@ -62215,7 +63007,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "✪ AlikD*ck ✪"
+          "displayName": "✪ AlikD*ck ✪",
+          "extra": {
+            "double": 7,
+            "triple": 2,
+            "v1": 0,
+            "v2": 1,
+            "traded": 12,
+            "flashes": 5,
+            "blindTime": 17.568164348602295,
+            "perFlash": 1.2,
+            "tradeRate": 18.75
+          }
         },
         {
           "id": "76561198728309900",
@@ -62436,7 +63239,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "BB-00"
+          "displayName": "BB-00",
+          "extra": {
+            "double": 8,
+            "triple": 3,
+            "v1": 1,
+            "v2": 0,
+            "traded": 13,
+            "flashes": 17,
+            "blindTime": 32.283384799957275,
+            "perFlash": 0.7058823529411765,
+            "tradeRate": 17.333333333333332
+          }
         },
         {
           "id": "76561198394184895",
@@ -62623,7 +63437,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "muts1"
+          "displayName": "muts1",
+          "extra": {
+            "double": 9,
+            "triple": 2,
+            "v1": 0,
+            "v2": 2,
+            "traded": 15,
+            "flashes": 25,
+            "blindTime": 68.32068985700607,
+            "perFlash": 1.04,
+            "tradeRate": 18.51851851851852
+          }
         },
         {
           "id": "76561198197222927",
@@ -62844,7 +63669,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "goodipAN"
+          "displayName": "goodipAN",
+          "extra": {
+            "double": 10,
+            "triple": 2,
+            "v1": 1,
+            "v2": 0,
+            "traded": 12,
+            "flashes": 68,
+            "blindTime": 137.52358150482178,
+            "perFlash": 0.7352941176470589,
+            "tradeRate": 18.181818181818183
+          }
         },
         {
           "id": "76561198042805941",
@@ -63065,7 +63901,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "PRADA_CODE"
+          "displayName": "PRADA_CODE",
+          "extra": {
+            "double": 13,
+            "triple": 2,
+            "v1": 1,
+            "v2": 0,
+            "traded": 12,
+            "flashes": 52,
+            "blindTime": 111.17159080505371,
+            "perFlash": 1.0384615384615385,
+            "tradeRate": 12.903225806451612
+          }
         },
         {
           "id": "76561198272167310",
@@ -63286,7 +64133,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Изумительные Брючки."
+          "displayName": "Изумительные Брючки.",
+          "extra": {
+            "double": 11,
+            "triple": 1,
+            "v1": 0,
+            "v2": 0,
+            "traded": 19,
+            "flashes": 21,
+            "blindTime": 23.847535610198975,
+            "perFlash": 0.5714285714285714,
+            "tradeRate": 23.170731707317074
+          }
         },
         {
           "id": "76561198587515885",
@@ -63473,7 +64331,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "RJ"
+          "displayName": "RJ",
+          "extra": {
+            "double": 6,
+            "triple": 2,
+            "v1": 2,
+            "v2": 0,
+            "traded": 13,
+            "flashes": 15,
+            "blindTime": 21.229280710220337,
+            "perFlash": 0.6666666666666666,
+            "tradeRate": 15.476190476190476
+          }
         }
       ],
       "mapStats": [
@@ -64796,7 +65665,18 @@
           "rankName": "GEIMERI",
           "rankColor": "#ef4444",
           "rankIcon": "crown",
-          "displayName": "q1nce_"
+          "displayName": "q1nce_",
+          "extra": {
+            "double": 20,
+            "triple": 14,
+            "v1": 1,
+            "v2": 2,
+            "traded": 8,
+            "flashes": 62,
+            "blindTime": 138.60825538635254,
+            "perFlash": 0.8870967741935484,
+            "tradeRate": 10.126582278481013
+          }
         },
         {
           "id": "76561198054507577",
@@ -65051,7 +65931,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "kvsmstr"
+          "displayName": "kvsmstr",
+          "extra": {
+            "double": 17,
+            "triple": 13,
+            "v1": 2,
+            "v2": 1,
+            "traded": 18,
+            "flashes": 74,
+            "blindTime": 225.04291105270386,
+            "perFlash": 0.9459459459459459,
+            "tradeRate": 21.951219512195124
+          }
         },
         {
           "id": "76561198283381727",
@@ -65238,7 +66129,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "St1gmat"
+          "displayName": "St1gmat",
+          "extra": {
+            "double": 14,
+            "triple": 8,
+            "v1": 1,
+            "v2": 0,
+            "traded": 8,
+            "flashes": 24,
+            "blindTime": 65.72103881835938,
+            "perFlash": 0.9166666666666666,
+            "tradeRate": 12.5
+          }
         },
         {
           "id": "76561198059120185",
@@ -65493,7 +66395,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "Instructor"
+          "displayName": "Instructor",
+          "extra": {
+            "double": 16,
+            "triple": 8,
+            "v1": 2,
+            "v2": 3,
+            "traded": 14,
+            "flashes": 61,
+            "blindTime": 96.67497479915619,
+            "perFlash": 0.5901639344262295,
+            "tradeRate": 18.666666666666668
+          }
         },
         {
           "id": "76561199542530681",
@@ -65748,7 +66661,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "AuraTeam"
+          "displayName": "AuraTeam",
+          "extra": {
+            "double": 12,
+            "triple": 8,
+            "v1": 2,
+            "v2": 0,
+            "traded": 12,
+            "flashes": 110,
+            "blindTime": 218.4993782043457,
+            "perFlash": 0.8,
+            "tradeRate": 14.814814814814815
+          }
         },
         {
           "id": "76561198843347969",
@@ -65935,7 +66859,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "sandor"
+          "displayName": "sandor",
+          "extra": {
+            "double": 17,
+            "triple": 4,
+            "v1": 1,
+            "v2": 1,
+            "traded": 13,
+            "flashes": 22,
+            "blindTime": 44.66831970214844,
+            "perFlash": 0.8181818181818182,
+            "tradeRate": 21.311475409836067
+          }
         },
         {
           "id": "76561198090688036",
@@ -66122,7 +67057,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Kara7evich"
+          "displayName": "Kara7evich",
+          "extra": {
+            "double": 13,
+            "triple": 4,
+            "v1": 0,
+            "v2": 1,
+            "traded": 5,
+            "flashes": 45,
+            "blindTime": 146.4935760498047,
+            "perFlash": 1.1333333333333333,
+            "tradeRate": 7.936507936507937
+          }
         },
         {
           "id": "76561198053530322",
@@ -66309,7 +67255,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "ZAZA_"
+          "displayName": "ZAZA_",
+          "extra": {
+            "double": 10,
+            "triple": 4,
+            "v1": 3,
+            "v2": 1,
+            "traded": 16,
+            "flashes": 26,
+            "blindTime": 73.26497077941895,
+            "perFlash": 0.8076923076923077,
+            "tradeRate": 27.11864406779661
+          }
         },
         {
           "id": "76561198984765872",
@@ -66564,7 +67521,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "molodoiebatel"
+          "displayName": "molodoiebatel",
+          "extra": {
+            "double": 15,
+            "triple": 3,
+            "v1": 2,
+            "v2": 0,
+            "traded": 15,
+            "flashes": 54,
+            "blindTime": 139.28506887704134,
+            "perFlash": 0.9074074074074074,
+            "tradeRate": 19.23076923076923
+          }
         },
         {
           "id": "76561198272167310",
@@ -66819,7 +67787,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Сережа."
+          "displayName": "Сережа.",
+          "extra": {
+            "double": 15,
+            "triple": 2,
+            "v1": 1,
+            "v2": 0,
+            "traded": 16,
+            "flashes": 14,
+            "blindTime": 36.98154354095459,
+            "perFlash": 0.9285714285714286,
+            "tradeRate": 20
+          }
         },
         {
           "id": "76561199210250164",
@@ -67074,7 +68053,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "so1sloow"
+          "displayName": "so1sloow",
+          "extra": {
+            "double": 18,
+            "triple": 2,
+            "v1": 0,
+            "v2": 2,
+            "traded": 12,
+            "flashes": 27,
+            "blindTime": 30.169414520263672,
+            "perFlash": 0.8148148148148148,
+            "tradeRate": 13.953488372093023
+          }
         },
         {
           "id": "76561198158360502",
@@ -67261,7 +68251,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "✪ AlikD*ck ✪"
+          "displayName": "✪ AlikD*ck ✪",
+          "extra": {
+            "double": 11,
+            "triple": 2,
+            "v1": 0,
+            "v2": 1,
+            "traded": 13,
+            "flashes": 2,
+            "blindTime": 0,
+            "perFlash": 0,
+            "tradeRate": 18.840579710144926
+          }
         },
         {
           "id": "76561198983961745",
@@ -67448,7 +68449,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Адмирал Борщенко"
+          "displayName": "Адмирал Борщенко",
+          "extra": {
+            "double": 16,
+            "triple": 1,
+            "v1": 1,
+            "v2": 1,
+            "traded": 10,
+            "flashes": 10,
+            "blindTime": 22.228521466255188,
+            "perFlash": 1,
+            "tradeRate": 14.492753623188406
+          }
         },
         {
           "id": "76561199144510024",
@@ -67703,7 +68715,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "63dealer"
+          "displayName": "63dealer",
+          "extra": {
+            "double": 16,
+            "triple": 4,
+            "v1": 1,
+            "v2": 1,
+            "traded": 14,
+            "flashes": 44,
+            "blindTime": 67.80385494232178,
+            "perFlash": 0.6136363636363636,
+            "tradeRate": 15.053763440860216
+          }
         },
         {
           "id": "76561198016993317",
@@ -67958,7 +68981,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "АНТОН ЮРИЧ"
+          "displayName": "АНТОН ЮРИЧ",
+          "extra": {
+            "double": 10,
+            "triple": 4,
+            "v1": 0,
+            "v2": 0,
+            "traded": 22,
+            "flashes": 17,
+            "blindTime": 26.579646050930023,
+            "perFlash": 0.8823529411764706,
+            "tradeRate": 24.175824175824175
+          }
         },
         {
           "id": "76561198728309900",
@@ -68145,7 +69179,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "BB-00"
+          "displayName": "BB-00",
+          "extra": {
+            "double": 9,
+            "triple": 3,
+            "v1": 1,
+            "v2": 0,
+            "traded": 6,
+            "flashes": 21,
+            "blindTime": 56.175183176994324,
+            "perFlash": 1,
+            "tradeRate": 8.955223880597014
+          }
         },
         {
           "id": "76561198130643805",
@@ -68332,7 +69377,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "BRUN1WE"
+          "displayName": "BRUN1WE",
+          "extra": {
+            "double": 5,
+            "triple": 1,
+            "v1": 0,
+            "v2": 0,
+            "traded": 7,
+            "flashes": 6,
+            "blindTime": 9.868177890777588,
+            "perFlash": 0.5,
+            "tradeRate": 11.290322580645162
+          }
         },
         {
           "id": "76561198587515885",
@@ -68519,7 +69575,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "RJ"
+          "displayName": "RJ",
+          "extra": {
+            "double": 8,
+            "triple": 2,
+            "v1": 0,
+            "v2": 1,
+            "traded": 9,
+            "flashes": 20,
+            "blindTime": 29.398627042770386,
+            "perFlash": 0.6,
+            "tradeRate": 13.432835820895523
+          }
         },
         {
           "id": "76561198394184895",
@@ -68706,7 +69773,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "muts1"
+          "displayName": "muts1",
+          "extra": {
+            "double": 9,
+            "triple": 3,
+            "v1": 0,
+            "v2": 0,
+            "traded": 11,
+            "flashes": 29,
+            "blindTime": 29.71363401412964,
+            "perFlash": 0.5172413793103449,
+            "tradeRate": 15.277777777777779
+          }
         },
         {
           "id": "76561198681103731",
@@ -68961,7 +70039,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Анальный бур"
+          "displayName": "Анальный бур",
+          "extra": {
+            "double": 6,
+            "triple": 1,
+            "v1": 0,
+            "v2": 0,
+            "traded": 18,
+            "flashes": 24,
+            "blindTime": 66.38710451126099,
+            "perFlash": 1.0416666666666667,
+            "tradeRate": 21.428571428571427
+          }
         }
       ],
       "mapStats": [
@@ -70927,7 +72016,18 @@
           "rankName": "GEIMERI",
           "rankColor": "#ef4444",
           "rankIcon": "crown",
-          "displayName": "suffixx"
+          "displayName": "suffixx",
+          "extra": {
+            "double": 81,
+            "triple": 48,
+            "v1": 13,
+            "v2": 6,
+            "traded": 22,
+            "flashes": 228,
+            "blindTime": 590.941816329956,
+            "perFlash": 1.0043859649122806,
+            "tradeRate": 10.138248847926267
+          }
         },
         {
           "id": "76561198843347969",
@@ -71523,7 +72623,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "sandor"
+          "displayName": "sandor",
+          "extra": {
+            "double": 46,
+            "triple": 16,
+            "v1": 4,
+            "v2": 2,
+            "traded": 29,
+            "flashes": 104,
+            "blindTime": 215.33992433547974,
+            "perFlash": 0.7596153846153846,
+            "tradeRate": 17.058823529411764
+          }
         },
         {
           "id": "76561198053530322",
@@ -72191,7 +73302,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "ZAZA_"
+          "displayName": "ZAZA_",
+          "extra": {
+            "double": 62,
+            "triple": 27,
+            "v1": 7,
+            "v2": 0,
+            "traded": 33,
+            "flashes": 98,
+            "blindTime": 175.87496107816696,
+            "perFlash": 0.7142857142857143,
+            "tradeRate": 15.492957746478874
+          }
         },
         {
           "id": "76561199109745015",
@@ -72773,7 +73895,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "q1nce_"
+          "displayName": "q1nce_",
+          "extra": {
+            "double": 49,
+            "triple": 13,
+            "v1": 4,
+            "v2": 2,
+            "traded": 25,
+            "flashes": 168,
+            "blindTime": 395.94903087615967,
+            "perFlash": 1.0238095238095237,
+            "tradeRate": 11.363636363636363
+          }
         },
         {
           "id": "76561199542530681",
@@ -73054,7 +74187,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "AuraTeam"
+          "displayName": "AuraTeam",
+          "extra": {
+            "double": 26,
+            "triple": 12,
+            "v1": 2,
+            "v2": 2,
+            "traded": 13,
+            "flashes": 118,
+            "blindTime": 257.5968837738037,
+            "perFlash": 0.9322033898305084,
+            "tradeRate": 14.285714285714286
+          }
         },
         {
           "id": "76561199417613918",
@@ -73736,7 +74880,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "ЯнаЦист"
+          "displayName": "ЯнаЦист",
+          "extra": {
+            "double": 43,
+            "triple": 17,
+            "v1": 3,
+            "v2": 3,
+            "traded": 28,
+            "flashes": 113,
+            "blindTime": 283.6647217273712,
+            "perFlash": 0.8495575221238938,
+            "tradeRate": 12.280701754385966
+          }
         },
         {
           "id": "76561198983961745",
@@ -74404,7 +75559,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Адмирал Борщенко"
+          "displayName": "Адмирал Борщенко",
+          "extra": {
+            "double": 45,
+            "triple": 10,
+            "v1": 0,
+            "v2": 2,
+            "traded": 27,
+            "flashes": 64,
+            "blindTime": 138.12764585018158,
+            "perFlash": 0.953125,
+            "tradeRate": 11.790393013100436
+          }
         },
         {
           "id": "76561198146956427",
@@ -74986,7 +76152,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Tatakae"
+          "displayName": "Tatakae",
+          "extra": {
+            "double": 35,
+            "triple": 12,
+            "v1": 3,
+            "v2": 2,
+            "traded": 28,
+            "flashes": 77,
+            "blindTime": 186.15692901611328,
+            "perFlash": 0.8571428571428571,
+            "tradeRate": 14.814814814814815
+          }
         },
         {
           "id": "76561198283381727",
@@ -75525,7 +76702,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "LITE | St1gmat"
+          "displayName": "LITE | St1gmat",
+          "extra": {
+            "double": 52,
+            "triple": 16,
+            "v1": 4,
+            "v2": 5,
+            "traded": 34,
+            "flashes": 71,
+            "blindTime": 177.89584469795227,
+            "perFlash": 0.971830985915493,
+            "tradeRate": 16.037735849056602
+          }
         },
         {
           "id": "76561198332241457",
@@ -75978,7 +77166,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "demych"
+          "displayName": "demych",
+          "extra": {
+            "double": 29,
+            "triple": 11,
+            "v1": 4,
+            "v2": 1,
+            "traded": 31,
+            "flashes": 53,
+            "blindTime": 132.62918376922607,
+            "perFlash": 1.0754716981132075,
+            "tradeRate": 19.49685534591195
+          }
         },
         {
           "id": "76561198090688036",
@@ -76574,7 +77773,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Kara7evich"
+          "displayName": "Kara7evich",
+          "extra": {
+            "double": 47,
+            "triple": 16,
+            "v1": 6,
+            "v2": 3,
+            "traded": 27,
+            "flashes": 227,
+            "blindTime": 552.7542419433594,
+            "perFlash": 0.8986784140969163,
+            "tradeRate": 12.5
+          }
         },
         {
           "id": "76561199022192304",
@@ -77235,7 +78445,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Pizdets_tip"
+          "displayName": "Pizdets_tip",
+          "extra": {
+            "double": 48,
+            "triple": 16,
+            "v1": 5,
+            "v2": 2,
+            "traded": 48,
+            "flashes": 91,
+            "blindTime": 133.7100489139557,
+            "perFlash": 0.6043956043956044,
+            "tradeRate": 17.51824817518248
+          }
         },
         {
           "id": "76561198054507577",
@@ -77516,7 +78737,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "kvsmstr"
+          "displayName": "kvsmstr",
+          "extra": {
+            "double": 20,
+            "triple": 11,
+            "v1": 4,
+            "v2": 1,
+            "traded": 23,
+            "flashes": 70,
+            "blindTime": 127.4838376045227,
+            "perFlash": 0.7428571428571429,
+            "tradeRate": 24.46808510638298
+          }
         },
         {
           "id": "76561198394184895",
@@ -78098,7 +79330,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "muts1"
+          "displayName": "muts1",
+          "extra": {
+            "double": 30,
+            "triple": 10,
+            "v1": 5,
+            "v2": 0,
+            "traded": 27,
+            "flashes": 67,
+            "blindTime": 166.96302700042725,
+            "perFlash": 1.044776119402985,
+            "tradeRate": 15.168539325842696
+          }
         },
         {
           "id": "76561198728309900",
@@ -78415,7 +79658,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "BB-00"
+          "displayName": "BB-00",
+          "extra": {
+            "double": 18,
+            "triple": 7,
+            "v1": 4,
+            "v2": 0,
+            "traded": 14,
+            "flashes": 16,
+            "blindTime": 56.617869675159454,
+            "perFlash": 1.3125,
+            "tradeRate": 12.962962962962964
+          }
         },
         {
           "id": "76561198984765872",
@@ -78990,7 +80244,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "molodoiebatel"
+          "displayName": "molodoiebatel",
+          "extra": {
+            "double": 23,
+            "triple": 8,
+            "v1": 0,
+            "v2": 0,
+            "traded": 30,
+            "flashes": 129,
+            "blindTime": 298.25537222623825,
+            "perFlash": 0.937984496124031,
+            "tradeRate": 15.306122448979592
+          }
         },
         {
           "id": "76561198042805941",
@@ -79665,7 +80930,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "PRADA_CODE"
+          "displayName": "PRADA_CODE",
+          "extra": {
+            "double": 39,
+            "triple": 10,
+            "v1": 2,
+            "v2": 1,
+            "traded": 44,
+            "flashes": 238,
+            "blindTime": 635.399450302124,
+            "perFlash": 1.096638655462185,
+            "tradeRate": 16.60377358490566
+          }
         },
         {
           "id": "76561198059120185",
@@ -79939,7 +81215,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "Instructor"
+          "displayName": "Instructor",
+          "extra": {
+            "double": 10,
+            "triple": 4,
+            "v1": 3,
+            "v2": 1,
+            "traded": 13,
+            "flashes": 66,
+            "blindTime": 142.71559143066406,
+            "perFlash": 0.8636363636363636,
+            "tradeRate": 14.772727272727273
+          }
         },
         {
           "id": "76561199144510024",
@@ -80600,7 +81887,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "63dealer"
+          "displayName": "63dealer",
+          "extra": {
+            "double": 32,
+            "triple": 10,
+            "v1": 3,
+            "v2": 2,
+            "traded": 42,
+            "flashes": 109,
+            "blindTime": 209.3508689403534,
+            "perFlash": 0.8165137614678899,
+            "tradeRate": 16.867469879518072
+          }
         },
         {
           "id": "76561198130643805",
@@ -81175,7 +82473,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "BRUN1WE"
+          "displayName": "BRUN1WE",
+          "extra": {
+            "double": 22,
+            "triple": 4,
+            "v1": 3,
+            "v2": 1,
+            "traded": 37,
+            "flashes": 24,
+            "blindTime": 41.89407819509506,
+            "perFlash": 0.75,
+            "tradeRate": 19.680851063829788
+          }
         },
         {
           "id": "76561198197222927",
@@ -81492,7 +82801,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "goodipAN"
+          "displayName": "goodipAN",
+          "extra": {
+            "double": 12,
+            "triple": 4,
+            "v1": 1,
+            "v2": 0,
+            "traded": 29,
+            "flashes": 105,
+            "blindTime": 229.34467697143555,
+            "perFlash": 0.8666666666666667,
+            "tradeRate": 28.155339805825243
+          }
         },
         {
           "id": "76561198016993317",
@@ -81766,7 +83086,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "АНТОН ЮРИЧ"
+          "displayName": "АНТОН ЮРИЧ",
+          "extra": {
+            "double": 21,
+            "triple": 1,
+            "v1": 1,
+            "v2": 0,
+            "traded": 24,
+            "flashes": 31,
+            "blindTime": 122.10530948638916,
+            "perFlash": 1.3548387096774193,
+            "tradeRate": 25.53191489361702
+          }
         },
         {
           "id": "76561198272167310",
@@ -82384,7 +83715,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "Сережа."
+          "displayName": "Сережа.",
+          "extra": {
+            "double": 29,
+            "triple": 1,
+            "v1": 2,
+            "v2": 1,
+            "traded": 56,
+            "flashes": 69,
+            "blindTime": 142.0555900335312,
+            "perFlash": 1.0579710144927537,
+            "tradeRate": 22.134387351778656
+          }
         },
         {
           "id": "76561199210250164",
@@ -82959,7 +84301,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "so1sloow"
+          "displayName": "so1sloow",
+          "extra": {
+            "double": 23,
+            "triple": 7,
+            "v1": 3,
+            "v2": 0,
+            "traded": 32,
+            "flashes": 47,
+            "blindTime": 118.49644565582275,
+            "perFlash": 1.148936170212766,
+            "tradeRate": 13.973799126637555
+          }
         },
         {
           "id": "76561198587515885",
@@ -83276,7 +84629,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "RJ"
+          "displayName": "RJ",
+          "extra": {
+            "double": 15,
+            "triple": 2,
+            "v1": 2,
+            "v2": 0,
+            "traded": 17,
+            "flashes": 34,
+            "blindTime": 75.85751152038574,
+            "perFlash": 0.8529411764705882,
+            "tradeRate": 14.166666666666666
+          }
         },
         {
           "id": "76561198158360502",
@@ -83944,7 +85308,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "✪ AlikD*ck ✪"
+          "displayName": "✪ AlikD*ck ✪",
+          "extra": {
+            "double": 31,
+            "triple": 6,
+            "v1": 4,
+            "v2": 2,
+            "traded": 51,
+            "flashes": 15,
+            "blindTime": 22.005138158798218,
+            "perFlash": 0.5333333333333333,
+            "tradeRate": 20.901639344262296
+          }
         },
         {
           "id": "76561198064889555",
@@ -84648,7 +86023,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "msn"
+          "displayName": "msn",
+          "extra": {
+            "double": 23,
+            "triple": 5,
+            "v1": 1,
+            "v2": 1,
+            "traded": 40,
+            "flashes": 80,
+            "blindTime": 132.71021962165833,
+            "perFlash": 0.8125,
+            "tradeRate": 16.129032258064516
+          }
         },
         {
           "id": "76561199482946683",
@@ -84886,7 +86272,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "Oleg123"
+          "displayName": "Oleg123",
+          "extra": {
+            "double": 3,
+            "triple": 2,
+            "v1": 0,
+            "v2": 0,
+            "traded": 12,
+            "flashes": 14,
+            "blindTime": 17.064250946044922,
+            "perFlash": 0.5,
+            "tradeRate": 21.05263157894737
+          }
         },
         {
           "id": "76561198681103731",
@@ -85418,7 +86815,18 @@
           "rankName": "Silver",
           "rankColor": "#8b96a5",
           "rankIcon": "shield",
-          "displayName": "Анальный бур"
+          "displayName": "Анальный бур",
+          "extra": {
+            "double": 17,
+            "triple": 1,
+            "v1": 4,
+            "v2": 0,
+            "traded": 39,
+            "flashes": 14,
+            "blindTime": 20.079371988773346,
+            "perFlash": 0.7142857142857143,
+            "tradeRate": 17.972350230414747
+          }
         }
       ],
       "mapStats": [
@@ -87396,7 +88804,18 @@
           "rankName": "GEIMERI",
           "rankColor": "#ef4444",
           "rankIcon": "crown",
-          "displayName": "suffixx"
+          "displayName": "suffixx",
+          "extra": {
+            "double": 29,
+            "triple": 15,
+            "v1": 2,
+            "v2": 2,
+            "traded": 8,
+            "flashes": 67,
+            "blindTime": 165.5999641418457,
+            "perFlash": 0.9253731343283582,
+            "tradeRate": 10.526315789473685
+          }
         },
         {
           "id": "76561198843347969",
@@ -87651,7 +89070,18 @@
           "rankName": "GEIMERI",
           "rankColor": "#ef4444",
           "rankIcon": "crown",
-          "displayName": "sandor"
+          "displayName": "sandor",
+          "extra": {
+            "double": 30,
+            "triple": 9,
+            "v1": 2,
+            "v2": 3,
+            "traded": 16,
+            "flashes": 31,
+            "blindTime": 39.40179085731506,
+            "perFlash": 0.5483870967741935,
+            "tradeRate": 21.333333333333332
+          }
         },
         {
           "id": "76561198146956427",
@@ -87920,7 +89350,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "Tatakae"
+          "displayName": "Tatakae",
+          "extra": {
+            "double": 21,
+            "triple": 10,
+            "v1": 3,
+            "v2": 1,
+            "traded": 12,
+            "flashes": 39,
+            "blindTime": 77.08687973022461,
+            "perFlash": 0.717948717948718,
+            "tradeRate": 14.285714285714286
+          }
         },
         {
           "id": "76561199542530681",
@@ -88196,7 +89637,18 @@
           "rankName": "Purple",
           "rankColor": "#a855f7",
           "rankIcon": "gem",
-          "displayName": "AuraTeam"
+          "displayName": "AuraTeam",
+          "extra": {
+            "double": 14,
+            "triple": 11,
+            "v1": 1,
+            "v2": 0,
+            "traded": 23,
+            "flashes": 102,
+            "blindTime": 172.9354705810547,
+            "perFlash": 0.7058823529411765,
+            "tradeRate": 23.232323232323232
+          }
         },
         {
           "id": "76561198728309900",
@@ -88349,7 +89801,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "BB-00"
+          "displayName": "BB-00",
+          "extra": {
+            "double": 13,
+            "triple": 2,
+            "v1": 1,
+            "v2": 0,
+            "traded": 4,
+            "flashes": 10,
+            "blindTime": 13.641587138175964,
+            "perFlash": 0.5,
+            "tradeRate": 9.090909090909092
+          }
         },
         {
           "id": "76561199501102473",
@@ -88604,7 +90067,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Дрысясися"
+          "displayName": "Дрысясися",
+          "extra": {
+            "double": 18,
+            "triple": 7,
+            "v1": 1,
+            "v2": 1,
+            "traded": 14,
+            "flashes": 50,
+            "blindTime": 77.85332417488098,
+            "perFlash": 0.88,
+            "tradeRate": 15.053763440860216
+          }
         },
         {
           "id": "76561198283381727",
@@ -88859,7 +90333,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "St1gmat"
+          "displayName": "St1gmat",
+          "extra": {
+            "double": 20,
+            "triple": 2,
+            "v1": 1,
+            "v2": 0,
+            "traded": 8,
+            "flashes": 41,
+            "blindTime": 108.03270280361176,
+            "perFlash": 0.926829268292683,
+            "tradeRate": 8.602150537634408
+          }
         },
         {
           "id": "76561199022192304",
@@ -89128,7 +90613,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Pizdets_tip"
+          "displayName": "Pizdets_tip",
+          "extra": {
+            "double": 15,
+            "triple": 6,
+            "v1": 0,
+            "v2": 1,
+            "traded": 13,
+            "flashes": 29,
+            "blindTime": 52.027952551841736,
+            "perFlash": 0.7241379310344828,
+            "tradeRate": 12.62135922330097
+          }
         },
         {
           "id": "76561199109745015",
@@ -89383,7 +90879,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "q1nce_"
+          "displayName": "q1nce_",
+          "extra": {
+            "double": 13,
+            "triple": 2,
+            "v1": 3,
+            "v2": 0,
+            "traded": 8,
+            "flashes": 79,
+            "blindTime": 186.4574899673462,
+            "perFlash": 0.9620253164556962,
+            "tradeRate": 8.88888888888889
+          }
         },
         {
           "id": "76561199429573030",
@@ -89638,7 +91145,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "ꇙ꒒꓄"
+          "displayName": "ꇙ꒒꓄",
+          "extra": {
+            "double": 25,
+            "triple": 4,
+            "v1": 3,
+            "v2": 0,
+            "traded": 14,
+            "flashes": 19,
+            "blindTime": 30.200405597686768,
+            "perFlash": 0.8947368421052632,
+            "tradeRate": 14.893617021276595
+          }
         },
         {
           "id": "76561198983961745",
@@ -89900,7 +91418,18 @@
           "rankName": "Blue",
           "rankColor": "#4d6bfe",
           "rankIcon": "shield-plus",
-          "displayName": "Адмирал Борщенко"
+          "displayName": "Адмирал Борщенко",
+          "extra": {
+            "double": 24,
+            "triple": 4,
+            "v1": 1,
+            "v2": 1,
+            "traded": 8,
+            "flashes": 35,
+            "blindTime": 88.9768762588501,
+            "perFlash": 1.0857142857142856,
+            "tradeRate": 8.421052631578947
+          }
         },
         {
           "id": "76561198090688036",
@@ -90155,7 +91684,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Kara7evich"
+          "displayName": "Kara7evich",
+          "extra": {
+            "double": 13,
+            "triple": 5,
+            "v1": 1,
+            "v2": 1,
+            "traded": 12,
+            "flashes": 74,
+            "blindTime": 160.6354374885559,
+            "perFlash": 0.8648648648648649,
+            "tradeRate": 12.76595744680851
+          }
         },
         {
           "id": "76561198016993317",
@@ -90410,7 +91950,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "АНТОН ЮРИЧ"
+          "displayName": "АНТОН ЮРИЧ",
+          "extra": {
+            "double": 17,
+            "triple": 2,
+            "v1": 4,
+            "v2": 0,
+            "traded": 17,
+            "flashes": 26,
+            "blindTime": 20.62735363841057,
+            "perFlash": 0.5384615384615384,
+            "tradeRate": 17.708333333333332
+          }
         },
         {
           "id": "76561198042805941",
@@ -90665,7 +92216,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "PRADA_CODE"
+          "displayName": "PRADA_CODE",
+          "extra": {
+            "double": 18,
+            "triple": 3,
+            "v1": 3,
+            "v2": 0,
+            "traded": 20,
+            "flashes": 85,
+            "blindTime": 158.44773292541504,
+            "perFlash": 0.8,
+            "tradeRate": 21.27659574468085
+          }
         },
         {
           "id": "76561198587515885",
@@ -90920,7 +92482,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "RJ"
+          "displayName": "RJ",
+          "extra": {
+            "double": 13,
+            "triple": 3,
+            "v1": 1,
+            "v2": 0,
+            "traded": 17,
+            "flashes": 22,
+            "blindTime": 58.59743869304657,
+            "perFlash": 1,
+            "tradeRate": 17.708333333333332
+          }
         },
         {
           "id": "76561198272167310",
@@ -91175,7 +92748,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Сережа."
+          "displayName": "Сережа.",
+          "extra": {
+            "double": 10,
+            "triple": 1,
+            "v1": 1,
+            "v2": 0,
+            "traded": 8,
+            "flashes": 17,
+            "blindTime": 33.72211414575577,
+            "perFlash": 0.9411764705882353,
+            "tradeRate": 8.421052631578947
+          }
         },
         {
           "id": "76561198130643805",
@@ -91430,7 +93014,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "BRUN1WE"
+          "displayName": "BRUN1WE",
+          "extra": {
+            "double": 12,
+            "triple": 1,
+            "v1": 1,
+            "v2": 1,
+            "traded": 19,
+            "flashes": 6,
+            "blindTime": 6.555267930030823,
+            "perFlash": 0.6666666666666666,
+            "tradeRate": 21.839080459770116
+          }
         },
         {
           "id": "76561199430091221",
@@ -91685,7 +93280,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "St1tch"
+          "displayName": "St1tch",
+          "extra": {
+            "double": 17,
+            "triple": 2,
+            "v1": 1,
+            "v2": 0,
+            "traded": 23,
+            "flashes": 25,
+            "blindTime": 54.846503376960754,
+            "perFlash": 0.96,
+            "tradeRate": 22.33009708737864
+          }
         },
         {
           "id": "76561199482946683",
@@ -91838,7 +93444,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Oleg123"
+          "displayName": "Oleg123",
+          "extra": {
+            "double": 0,
+            "triple": 1,
+            "v1": 0,
+            "v2": 0,
+            "traded": 10,
+            "flashes": 10,
+            "blindTime": 16.1273455619812,
+            "perFlash": 1.1,
+            "tradeRate": 19.607843137254903
+          }
         },
         {
           "id": "76561198681103731",
@@ -92093,7 +93710,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "Анальный бур"
+          "displayName": "Анальный бур",
+          "extra": {
+            "double": 7,
+            "triple": 1,
+            "v1": 1,
+            "v2": 0,
+            "traded": 16,
+            "flashes": 4,
+            "blindTime": 4.499053001403809,
+            "perFlash": 0.5,
+            "tradeRate": 15.686274509803921
+          }
         },
         {
           "id": "76561198064889555",
@@ -92348,7 +93976,18 @@
           "rankName": "Green",
           "rankColor": "#10b981",
           "rankIcon": "shield-check",
-          "displayName": "msn"
+          "displayName": "msn",
+          "extra": {
+            "double": 8,
+            "triple": 2,
+            "v1": 0,
+            "v2": 1,
+            "traded": 15,
+            "flashes": 23,
+            "blindTime": 39.649461805820465,
+            "perFlash": 0.5652173913043478,
+            "tradeRate": 16.304347826086957
+          }
         }
       ],
       "mapStats": [

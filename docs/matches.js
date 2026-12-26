@@ -45,9 +45,13 @@ function matchPage(){
  ${confirmed?`<div class="teamgrid">${team('Команда A',a.players.filter(p=>side.includes(p.id)))}${team('Команда B',a.players.filter(p=>!side.includes(p.id)))}</div>`:team('Игроки · составы не подтверждены',a.players)}
  <h2>Видео карты</h2>${cards(clips.filter(c=>c.m===m&&c.map===a.map))}`;
 }
+function poster(c){
+ const name=c.url.split('/').pop().split('.')[0];
+ return posters.has(name)?'<img class="poster" loading="lazy" src="img/clips/'+encodeURIComponent(name)+'.webp" alt="" onerror="this.remove()">':'<small class="fallback">Обложка карты</small>';
+}
 function cards(list){
  if(!list.length)return empty('Для этой выборки нет видеозаписей.');
- return `<div class="gallery">${list.map(c=>`<section>${link('clip/'+c.id,art(c.map)+`<span class="play">${icon('play')}</span><b>${mapName(c.map)}</b><strong>${c.kills}K</strong>`,'cover')}<div class="row line">${profileLink(c.p)}<small>Раунд ${c.round}</small></div></section>`).join('')}</div>`;
+ return `<div class="gallery">${list.map(c=>`<section>${link('clip/'+c.id,art(c.map)+poster(c)+`<span class="play">${icon('play')}</span><b>${mapName(c.map)}</b><strong>${c.kills}K</strong>`,'cover')}<div class="row line">${profileLink(c.p)}<small>Раунд ${c.round}</small></div></section>`).join('')}</div>`;
 }
 function gallery(){
  const demo=filters.demo;
@@ -72,7 +76,7 @@ function cinema(){
  if(!list.includes(c)||list.length===1)list=clips;
  const i=list.indexOf(c),next=d=>'clip/'+list[(i+d+list.length)%list.length].id;
  return `<div class="row heading">${back()}<h1>${mapName(c.map)} · ${c.kills}K</h1>${share()}</div>
- <section class="cinema"><video controls autoplay playsinline preload="metadata" src="${esc(c.url)}" onerror="$('#mediaError').hidden=false"></video>
+ <section class="cinema"><video controls autoplay playsinline preload="metadata" src="${esc(c.url)}" onerror="if(this.isConnected)$('#mediaError').hidden=false"></video>
  <p id="mediaError" hidden>Не удалось загрузить видео. <a target="_blank" rel="noopener" href="${esc(c.url)}">Открыть источник ↗</a></p>
  <div class="row line">${profileLink(c.p)}${link('match/'+c.m.matchId+'/'+c.map,'Раунд '+c.round+' · № '+c.m.matchId)}</div>
  <div class="row line" id="swipe" ontouchstart="this.x=event.touches[0].clientX;this.y=event.touches[0].clientY" ontouchend="swipeVideo(this,event)">${list.length>1?link(next(-1),'← Назад','btn'):''}${i+1} / ${list.length}${list.length>1?link(next(1),'Далее →','btn'):''}</div></section>`;

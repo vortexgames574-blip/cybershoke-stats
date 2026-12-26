@@ -72,7 +72,7 @@ function bulk(){
 function clearLobby(){
  if(!confirm('Очистить лобби? История составов сохранится.'))return;
  remember();
- lobby={...lobby,ids:[],guests:{},locks:{},caps:[]};invalidate();commit(true);
+ lobby={...lobby,rounds:[],ids:[],guests:{},locks:{},caps:[]};invalidate();commit(true);
 }
 function captain(id){
  if(!lobby.caps.includes(id)&&lobby.caps.length===4)return showToast('Сначала снимите одного капитана');
@@ -107,7 +107,7 @@ function registered(list,start=0){
 }
 function registration(){
  const {main,reserve}=group();
- return `<div class="split org"><div>${block('Доступные игроки',`<div class="pad tools">${field('q','Ник или Steam ID')}<label>Мин. матчей ${field('min','0','number')}</label></div><div class="pool" id="results">${poolRows()}</div>`,action('bulk()',draftMode?'Списком':'+ Гость'))}
+ return `<div class="split org"><div>${block('Доступные игроки',`<div class="pad tools">${field('q','Ник или Steam ID')}<label>Мин. матчей ${field('min','0','number')}</label></div><div class="pool" id="results">${poolRows()}</div>`,action('bulk()',draftMode?'Списком':'+ Гость / список'))}
  ${draftMode?action("addNames(shuffled(players).map(p=>p.id).join(','))",'Добавить всех'):weights()}</div>
  <div id="registered">${block(draftMode?'Зарегистрированы · '+lobby.ids.length:'Участники · '+lobby.ids.length+'/10',registered(draftMode?main:queue()),action('clearLobby()','Очистить'))}
  ${draftMode?block('Резерв · '+reserve.length,registered(reserve)):''}</div></div>`;
@@ -126,6 +126,7 @@ function createTeams(shuffle=false,rotate=false){
  let g=splitLobby(queue(),lobby.caps);
  if(!g)return showToast('Нужны 20 участников и 4 капитана');
  if(rotate){
+ (lobby.rounds??=[]).push({pool:lobby.ids.slice(),active:lobby.teams.flat()});
  lobby.ids=[...g.captains,...g.waiting,...g.active].map(p=>p.id);
  g=splitLobby(queue(),lobby.caps);
  }
@@ -142,7 +143,7 @@ function createTeams(shuffle=false,rotate=false){
 }
 function archiveTeams(){
  const {teams,ids,guests,locks,caps,weights}=lobby;
- lobby.history.unshift(structuredClone({teams,ids,guests,locks,caps,weights,time:Date.now()}));
+ lobby.history.unshift(structuredClone({teams,ids,guests,locks,caps,weights,rounds:lobby.rounds||[],time:Date.now()}));
  lobby.history.length=Math.min(8,lobby.history.length);
 }
 function restore(i){
@@ -167,7 +168,7 @@ function evaluated(){
 function copyTeams(){
  copyText('GEIMERI • '+tournament+'\n\n'+evaluated().map(t=>t.title+' · '+fixed(t.total)+'\n'+t.rows.map((p,i)=>(draftMode&&!i?'К · ':'')+displayName(p)).join('\n')).join('\n\n'));
 }
-function exportTeams(){
+function exportTeams(preview=false){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  canvas.width=1400;canvas.height=draftMode?1200:680;
  const text=(s,x,y,size,color='#f4f6fb',w=1150)=>{
@@ -187,7 +188,8 @@ function exportTeams(){
  text(displayName(p),x+85,top,30,'#eef4ff',380);text(fixed(p.score),x+510,top,26,'#bdcada');
  });
  });
- const a=document.createElement('a');a.download='GEIMERI.png';a.href=canvas.toDataURL();a.click();
+ if(preview)return modal('Составы','<img class="teamPreview" alt="Составы команд" src="'+canvas.toDataURL()+'">'+action('exportTeams()','Скачать PNG'));
+ const a=document.createElement('a');a.download='GEIMERI.png' ;a.href=canvas.toDataURL();a.click();
 }
 function suggestMap(random){
  const teams=lobby.teams.map(t=>t.map(member));
@@ -207,9 +209,9 @@ function resultView(){
  const content=person(p)+`<span>${locked?(draftMode?'К · ':'Фикс. · '):''}${fixed(p.score)}</span>`;
  return locked?`<div class="line row note">${content}</div>`:action(`exchange('${p.id}')`,content,'line row '+(swapId===p.id?'active':''));
  }).join('')}
- <div class="line">K/D ${num(mean(t.rows.map(p=>p.kd).filter(Number.isFinite)))} · ADR ${num(mean(t.rows.map(p=>p.avgAdr).filter(Number.isFinite)))}</div></section>`;
- return `<div class="row heading"><h2>Разница сил · ${fixed(Math.max(...scores)-Math.min(...scores))}</h2><div class="tools">${action('copyTeams()','Копировать составы','primary')}${action('exportTeams()','Скачать PNG')}</div></div>
- <p>${swapId?'Выбран '+nick(member(swapId))+'. Теперь выберите игрока другой команды.':'Нажмите на двух свободных игроков из разных команд для обмена.'}</p>
+ <div class="line">Skill ${num(mean(t.rows.filter(p=>!p.isGuest).map(p=>val(p,'skill')).filter(Number.isFinite)))} · KAST ${num(mean(t.rows.map(p=>p.avgKast).filter(Number.isFinite)))}% · K/D ${num(mean(t.rows.map(p=>p.kd).filter(Number.isFinite)))} · ADR ${num(mean(t.rows.map(p=>p.avgAdr).filter(Number.isFinite)))}</div></section>`;
+ return `<div class="row heading"><h2>Разница сил · ${fixed(Math.max(...scores)-Math.min(...scores))}</h2><div class="tools">${action('copyTeams()','Копировать составы','primary')}${action('exportTeams(true)','Предпросмотр')}${action('exportTeams()','Скачать PNG')}</div></div>
+ <progress aria-label="Разница относительно сильнейшей команды" max="1" value="${(Math.max(...scores)-Math.min(...scores))/Math.max(.001,...scores)}"></progress><p>${swapId?'Выбран '+nick(member(swapId))+'. Теперь выберите игрока другой команды.':'Нажмите на двух свободных игроков из разных команд для обмена.'}</p>
  <div class="mobile tabs">${teams.map((t,i)=>action(`selectedTeam=${i};render()`,t.title+' · '+fixed(t.total),selectedTeam===i?'active':'')).join('')}</div>
  <div class="teams ${draftMode?'four':''}">${teams.map(panel).join('')}</div>
  <div class="tools">${draftMode?action('createTeams(true)','Другой вариант')+action('createTeams(false,true)',group().reserve.length?'Следующий раунд →':'Повторить раунд','primary'):
@@ -229,7 +231,7 @@ function organizer(){
  const key='lobby:'+route[0]+tournament;
  if(lobbyKey!==key){
  lobbyKey=key;previousState=null;swapId=null;selectedTeam=0;
- lobby=storage.get(key,null)||freshLobby();
+ const saved=storage.get(key,null);lobby=validLobby(saved)?saved:freshLobby();
  if(lobby.ids.some(id=>!byId(id)&&!lobby.guests[id])){
  lobby.ids=lobby.ids.filter(id=>byId(id)||lobby.guests[id]);lobby.caps=lobby.caps.filter(id=>lobby.ids.includes(id));invalidate();
  }
@@ -238,6 +240,8 @@ function organizer(){
  const n=lobby.step;
  let html=heading(draftMode?'Драфт 4×':'Баланс 5×5',previousState?action('undo()',icon('back')+'Отменить'):'');
  if(draftMode)html+=`<div class="tabs steps">${labels.map((v,i)=>action(`step(${i+1})`,(i+1)+'. '+v,n===i+1?'active':'')).join('')}</div>`;
+ if(draftMode)html+=roundsPanel();
+ else if(Object.keys(lobby.locks).length)html+=action("remember();lobby.locks={};invalidate();commit()","Снять закрепления");
  if(lobby.teams.length&&(!draftMode||n===5))html+=resultView();
  if(n===1){
  html+=registration()+`<div class="commit">${action("$('#registered').scrollIntoView()",lobby.ids.length+(draftMode?' в лобби':' / 10'))}${draftMode?action('step(2)','К капитанам →','primary'):action('createTeams()','Создать команды','primary')}</div>`;
@@ -251,4 +255,52 @@ function organizer(){
 }
 function captainRows(){
  return queue().filter(p=>found(p,filters.cap||'')).map(p=>action(`captain('${p.id}')`,person(p)+(lobby.caps.includes(p.id)?'Капитан '+(lobby.caps.indexOf(p.id)+1):'+'),'row line '+(lobby.caps.includes(p.id)?'active':''))).join('')||empty();
+}
+
+function validLobby(s,record=false){
+ if(!s||!Array.isArray(s.ids)||new Set(s.ids).size!==s.ids.length||!s.guests||!s.locks||!s.weights)return false;
+ const known=id=>typeof id==='string'&&(!!byId(id)||(/^guest_[a-z0-9_-]+$/i.test(id)&&typeof s.guests[id]==='string'));
+ if(!s.ids.every(known)||!Object.values(s.guests).every(x=>typeof x==='string')||
+ !Array.isArray(s.caps)||s.caps.length>4||new Set(s.caps).size!==s.caps.length||!s.caps.every(x=>s.ids.includes(x)))return false;
+ if(!Object.keys(BALANCER_DEFAULTS).every(k=>Number.isFinite(s.weights[k])&&s.weights[k]>=0&&s.weights[k]<=1))return false;
+ if(!Array.isArray(s.teams)||(!draftMode&&s.ids.length>10))return false;
+ if(s.teams.length){
+ const n=draftMode?4:2;
+ if(s.teams.length!==n||new Set(s.teams.flat()).size!==5*n||!s.teams.every((t,i)=>Array.isArray(t)&&t.length===5&&t.every(id=>s.ids.includes(id))&&(!draftMode||t[0]===s.caps[i])))return false;
+ if(draftMode&&!splitLobby(s.ids.map(id=>({id})),s.caps)?.active.every(p=>s.teams.flat().includes(p.id)))return false;
+ }
+ if(s.rounds!=null&&(!Array.isArray(s.rounds)||!s.rounds.every(r=>Array.isArray(r.pool)&&Array.isArray(r.active)&&r.active.length===20&&r.active.every(id=>r.pool.includes(id)))))return false;
+ return record||([1,2,3,4,5].includes(s.step)&&(!(s.step>2)||s.caps.length===4&&s.ids.length>=20)&&Array.isArray(s.history)&&s.history.every(h=>validLobby(h,true)));
+}
+function saveLobby(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({tournament,lobby})],{type:'application/json'}));
+ a.download='GEIMERI-lobby.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+async function loadLobby(file){
+ if(!file)return;
+ const key=lobbyKey;
+ try{
+ if(file.size>3000000)throw Error();
+ const data=JSON.parse(await file.text());
+ if(!draftMode||route[0]!=='draft'||lobbyKey!==key||data.tournament!==tournament||!validLobby(data.lobby))throw Error();
+ if(!confirm('Заменить текущее лобби данными из файла?'))return;
+ remember();lobby=data.lobby;selectedTeam=0;commit(true);
+ }catch{showToast('Проверьте файл лобби и выбранный турнир')}
+}
+function roundsPanel(){
+ const done=lobby.rounds||[],active=lobby.teams.flat();
+ const current=active.length?[{pool:lobby.ids,active}]:[];
+ const all=[...done,...current];
+ const next=splitLobby(queue(),lobby.caps);
+ const future=next?[...next.captains,...[...next.waiting,...next.active].slice(0,16)]:[];
+ return `<div class="row counts"><b>Раунд ${done.length+1} · Лобби ${lobby.ids.length}</b><div class="tools">${action('saveLobby()','Экспорт JSON')}${action("document.getElementById('loadLobby').click()",'Импорт JSON')}<input hidden type="file" id="loadLobby" accept=".json" onchange="loadLobby(this.files[0]);this.value=''"></div></div>
+ <details><summary>Очередь и участие · ${active.length} в игре · ${group().reserve.length} в резерве</summary>
+ <div class="pad">Капитаны · ${lobby.caps.map(id=>nick(member(id))).join(', ')||'ещё не выбраны'}
+ ${active.length?'<p>Следующая двадцатка · '+future.map(nick).join(', ')+'</p>':''}
+ <p>Выходы и пропуски с начала учёта, включая сформированный раунд.</p></div>
+ ${queue().map((p,i)=>{
+ const games=all.filter(r=>r.active.includes(p.id)).length;
+ return `<div class="row line"><span>${i+1} · ${nick(p)}</span><small>${games} в игре · ${all.filter(r=>r.pool.includes(p.id)).length-games} в резерве</small></div>`;
+ }).join('')}</details>`;
 }

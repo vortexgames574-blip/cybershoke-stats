@@ -1,0 +1,50 @@
+.profile{background:linear-gradient(112deg,#1d304b 0%,#171e29 53%);border-top:2px solid #508bdf}
+.profile .numbers{display:grid;grid-template-columns:1.35fr 1.65fr repeat(4,1fr);gap:10px;border-top:1px solid #ffffff20;padding-top:16px;margin-top:16px}
+.profile .metric:nth-child(n+3) strong{font-weight:600}
+.identity h1{font-size:clamp(23px,2.1vw,36px)}
+.switches,.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px;align-items:center}
+.switches button{padding:0 3px;min-height:44px;font-size:13px}
+.switches button.active{background:#284975;color:white}
+.switches:nth-child(2){grid-template-columns:1.5fr repeat(4,1fr)}
+.switches:nth-child(2) button:not(.active){background:none;border-color:transparent}
+.plot{margin:24px 14px 14px 42px;border-top:1px solid var(--border)}
+.plot small{position:absolute;right:calc(100% + 9px);transform:translateY(-50%)}
+.plot i{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%)}
+.axis{margin-left:40px}
+.trends input{width:100%;accent-color:var(--accent);min-height:44px}
+#point a{background:#202d41;padding:10px;border-radius:6px}
+.bluepoint,#point b{color:var(--accent)}
+.summary{grid-template-columns:repeat(3,1fr);padding:var(--pad);margin:0}
+.summary strong{font-size:20px}
+.mapdetail{display:block}
+.mapdetail .summary{padding:10px 0 0}
+.stamp{margin:-6px 0 12px}
+.counts{margin:10px 0}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(.63)}
+.cover:has(.poster){aspect-ratio:16/9;text-shadow:0 1px 5px black}
+.fallback{position:absolute;top:8px;left:8px;background:#10141bed;padding:4px}
+.teamPreview{width:100%}
+@media(max-width:960px){
+ .profile .numbers,.profile .numbers:has(.metric:nth-child(6)){grid-template-columns:repeat(4,1fr);gap:10px 4px;margin-top:10px;padding-top:10px}
+ .profile .numbers .metric:nth-child(n),.profile .numbers:has(.metric:nth-child(6)) .metric:nth-child(n){grid-column:span 1}
+ .profile .numbers .metric:nth-child(-n+2),.profile .numbers:has(.metric:nth-child(6)) .metric:nth-child(-n+2){grid-column:span 2}
+ .profile .numbers:not(:has(.metric:nth-child(6))) .metric:last-child{grid-column:span 2}
+ .profile .metric:nth-child(n+3) strong{font-size:17px}
+ .profile .tools{width:100%;display:grid;grid-template-columns:1fr 1fr 1.4fr}
+ .profile+.tabs{display:grid;grid-template-columns:1fr 1.4fr 1.1fr}
+ .profile+.tabs a{display:grid;place-items:center;text-align:center;padding:3px;min-height:44px;font-size:12px}
+ .quick{display:grid;grid-template-columns:1fr 1fr}
+ .quick a{padding:4px}
+ input[type=search],textarea{font-size:16px}
+ .duel span{font-size:12px}
+}
+@media(max-width:360px){.summary small{font-size:11px}.switches button{font-size:12px}}
+.plot small{width:max-content;white-space:nowrap;line-height:1.2}.plot svg{inset:0}.plot{background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#303b4f 1px);background-size:100% 25%}.profile .ava{flex-shrink:0}.plot button{min-width:0}.row.counts{flex-wrap:wrap}progress{width:100%;accent-color:var(--accent)}
+@media(max-height:550px) and (max-width:960px){
+ #dock{position:static;width:100%;margin-top:12px}
+ body:has(input:focus,textarea:focus) #dock{display:flex!important}
+ #view{padding-bottom:12px}
+ .counts{margin:4px 0}
+ .commit{position:static}
+}
+@media(max-height:650px){.trends .plot{height:130px}.trends .switches{margin-bottom:3px}}

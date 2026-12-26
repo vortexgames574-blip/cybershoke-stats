@@ -39,9 +39,15 @@ jobs:
       - name: Собираем новые матчи
         run: npm run update
 
+      - name: Превью клипов
+        continue-on-error: true
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python previews.py
+
       - name: Коммитим изменения
         run: |
           git config --global user.name "GEIMERI Bot"
           git config --global user.email "bot@geimeri.com"
-          git add docs/data/stats.json data/matches/ data/highlights/
+          git add docs/data/stats.json docs/data/stats.pack docs/img/clips docs/posters.js data/matches/ data/highlights/
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update stats [skip ci]" && git push)

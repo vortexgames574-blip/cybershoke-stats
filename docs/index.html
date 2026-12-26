@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10141b"><title>GEIMERI Stats</title>
+<meta name="theme-color" content="#10141b"><meta name="description" content="Статистика турниров GEIMERI по CS2. Рейтинги и профили игроков, матчи, хайлайты и подбор команд.">
+<link rel="preload" href="img/maps.webp" as="image">
+<title>GEIMERI Stats</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="img/g192.png"><link rel="apple-touch-icon" href="img/g192.png">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="winners.css"><link rel="stylesheet" href="mobile.css">
-</head><body>
+<link rel="stylesheet" href="season.css"></head><body>
 <aside id="rail"></aside><header id="bar"></header>
 <main id="view" tabindex="-1"><div class="skeleton" role="status">Загружаем статистику…</div></main>
 <nav id="dock"></nav><button id="up" hidden aria-label="Наверх">↑</button>
@@ -14,6 +16,6 @@
 <button class="primary" id="send-feedback-btn">Отправить</button></dialog>
 <div id="toast" role="status"></div>
 <script src="app.js"></script><script src="repository.js"></script><script src="ui.js"></script><script src="players.js"></script>
-<script src="matches.js"></script><script src="teams.js"></script>
+<script src="form.js"></script><script src="cards.js"></script><script src="posters.js"></script><script src="matches.js"></script><script src="teams.js"></script>
 <script src="winners.js"></script><script src="winners-admin.js"></script><script src="feedback.js"></script>
 <script src="router.js"></script></body></html>

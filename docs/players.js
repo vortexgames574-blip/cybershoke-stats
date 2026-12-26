@@ -8,10 +8,12 @@ const stats={
  fk:['FK','Первые убийства'],fd:['FD','Первые смерти'],entry:['FK−FD','Разница первых убийств и смертей'],
  multi:['2K+','Раунды с двумя и более убийствами'],won:['Клатчи','Выигранные клатчи'],attempts:['Попытки','Разыгранные клатчи'],
  flash:['FA','Помощь световой гранатой'],utilityPR:['UD/R','Урон гранатами за раунд'],utility:['UD','Общий урон гранатами'],blinded:['EF','Ослеплённые соперники'],
- ace:['5K','Раунды с пятью убийствами'],quad:['4K','Раунды с четырьмя убийствами'],v3:['1v3','Клатчи против троих'],v4:['1v4','Клатчи против четверых'],v5:['1v5','Клатчи против пятерых'],hs:['HS','Убийства в голову']
+ ace:['5K','Раунды с пятью убийствами'],quad:['4K','Раунды с четырьмя убийствами'],v3:['1v3','Клатчи против троих'],v4:['1v4','Клатчи против четверых'],v5:['1v5','Клатчи против пятерых'],hs:['HS','Убийства в голову'],
+ double:['2K','Двойные убийства'],triple:['3K','Тройные убийства'],v1:['1v1','Выигранные клатчи один на один'],v2:['1v2','Выигранные клатчи против двоих'],
+ traded:['Размены','Смерти игрока, разменянные союзниками'],tradeRate:['Размен %','Доля разменянных смертей'],flashes:['Флешки','Брошено световых гранат'],perFlash:['EF/F','Ослеплено противников на одну флешку'],blindTime:['Ослепление','Суммарное время ослепления в секундах']
 };
 const basic=Object.keys(stats).slice(0,11),advanced=['rating','skill','rounds',...Object.keys(stats).slice(11)];
-const val=(p,k)=>({rating:p.tournamentScore??p.adjustedRating,skill:p.quality??p.avgRating,maps:p.matchHistory.length}[k]??p[k]??p.extended?.[k]);
+const val=(p,k)=>({rating:p.tournamentScore??p.adjustedRating,skill:p.quality??p.avgRating,maps:p.matchHistory.length}[k]??p[k]??p.extended?.[k]??p.extra?.[k]);
 const avg=k=>mean(players.map(p=>val(p,k)).filter(Number.isFinite));
 const lower=k=>['dpr','fd','deaths'].includes(k);
 const rank=p=>players.indexOf(p)+1;
@@ -42,7 +44,7 @@ function ranking(){
  `<div class="tools">${field('q','Ник или Steam ID')}${action('settings()',icon('filter')+'Фильтры')}
  ${action("filters.ext=!filters.ext;filters.sort='rating';filters.asc=false;saveFilters()",filters.ext?'Основная':'Расширенная','desktop')}
  ${link('compare',icon('compare')+'Сравнить','btn')}</div>
- <div class="tools mobile">${select('Сортировка',Object.keys(stats).map(k=>[k,stats[k][0]]),sort,"filters.sort=this.value;saveFilters()")}${action("filters.asc=!filters.asc;saveFilters()",filters.asc?'↑':'↓','square','Порядок сортировки')}</div>
+ <div class="tools mobile">${select('Сортировка',[['name','Ник'],...Object.keys(stats).map(k=>[k,stats[k][0]])],sort,"filters.sort=this.value;saveFilters()")}${action("filters.asc=!filters.asc;saveFilters()",filters.asc?'↑':'↓','square','Порядок сортировки')}</div>
  <div id="results">${rankRows()}</div>`;
 }
 function choose(id){
@@ -63,7 +65,7 @@ function rankRows(){
  );
  // Sort a filtered copy. The position in players remains the tournament rank.
  rows.sort((a,b)=>{
-   const x=val(a,sort),y=val(b,sort);
+   if(sort==='name')return displayName(a).localeCompare(displayName(b),'ru')*(filters.asc?1:-1);const x=val(a,sort),y=val(b,sort);
    if(x==null||y==null)return Number(x==null)-Number(y==null);
    return filters.asc?x-y:y-x;
  });
@@ -90,9 +92,12 @@ function rankRows(){
    const compare=action(`choose('${p.id}')`,icon('compare'),pair.includes(p.id)?'primary square':'square','Выбрать для сравнения');
    return `<tr><td>${link('player/'+p.id,label)}</td>${cols.map(key=>cell(p,key)).join('')}<td>${compare}</td></tr>`;
  }
- return `<section class="mobile">${compact(rows)}</section>
+ return `<div class="row counts"><small>Найдено ${rows.length} из ${players.length} ${filters.fav?' · Избранные':''} ${+filters.min?' · Матчи ≥ '+num(+filters.min):''} ${+filters.maps?' · Карты ≥ '+num(+filters.maps):''}</small>${action('resetFilters()','Сбросить')}</div>
+ ${pair.length?action("choose('"+byId(pair[0])?.id+"')",'Сравнить · '+nick(byId(pair[0]))+' ×'):''}
+ <section class="mobile">${compact(rows)}</section>
+ <div class="mobile">${action("mobileStats()","Показатели и сравнение")}</div>
  <div class="table-scroll desktop"><table>
- <thead><tr><th>Игрок</th>${cols.map(header).join('')}<th>Сравнить</th></tr></thead>
+ <thead><tr><th>${action("sorting('name')","Игрок "+(sort==='name'?(filters.asc?'↑':'↓'):'↕'))}</th>${cols.map(header).join('')}<th>Сравнить</th></tr></thead>
  <tbody>${rows.map(row).join('')}</tbody></table></div>`;
 }
 const historyOf=p=>[...p.matchHistory].sort((a,b)=>a.matchId-b.matchId);
@@ -100,27 +105,7 @@ const weighted=a=>sum(a.map(h=>h.rating*(h.rounds||1)))/sum(a.map(h=>h.rounds||1
 const form=p=>weighted(historyOf(p).slice(-5));
 const mapsOf=p=>uniq(p.matchHistory.map(h=>h.map));
 const mapScore=(p,k)=>weighted(p.matchHistory.filter(h=>h.map===k));
-function chart(p){
- const rows=historyOf(p), high=Math.max(1.5,...rows.map(h=>h.rating))*1.12;
- const x=i=>100*(i+.5)/rows.length,y=v=>100-100*v/high;
- const series=rows.map((h,i)=>i<4?null:weighted(rows.slice(i-4,i+1)));
- const points=a=>a.map((v,i)=>v==null?'':x(i)+','+y(v)).join(' ');
- return `<div class="pad"><div class="row"><small>● Рейтинг карты</small><small class="good">● Среднее за 5 карт</small></div>
- <div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
- <path d="M0 ${y(1)}H100" stroke="#64758c" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
- <polyline points="${points(rows.map(h=>h.rating))}" stroke="#599dff"/>
- <polyline points="${points(series)}" stroke="#57dcb4"/></svg>
- ${rows.map((h,i)=>`<button aria-label="${mapName(h.map)} ${fixed(h.rating)}" style="left:${x(i)}%;top:${y(h.rating)}%" onfocus="point('${p.id}',${i})" onpointerenter="point('${p.id}',${i})" onclick="point('${p.id}',${i})"></button>`).join('')}</div>
- <input type="range" min="0" max="${rows.length-1}" value="${rows.length-1}" aria-label="Выбрать карту на графике" oninput="point('${p.id}',+this.value)">
- <div id="point">${pointLabel(rows.at(-1))}</div></div>`;
-}
 const pointLabel=h=>link('match/'+h.matchId+'/'+h.map,`№ ${h.matchId} · ${mapName(h.map)} · ${rate(h.rating)} ${icon('right')}`);
-function point(id,i){
- const rows=historyOf(byId(id));
- $('#point').innerHTML=pointLabel(rows[i]);
- $('.plot + input').value=i;
- document.querySelectorAll('.plot button').forEach((el,j)=>el.classList.toggle('picked',i===j));
-}
 function duel(label,a,b,reverse=false){
  const ok=[a,b].every(Number.isFinite),sign=ok?Math.sign(a-b)*(reverse?-1:1):0;
  const width=v=>ok?100*Math.abs(v)/Math.max(Math.abs(a),Math.abs(b),.001):0;
@@ -134,8 +119,8 @@ function ratingInfo(p){
 }
 function overview(p){
  const keys=['avgAdr','avgKast','kd','kpr','dpr','hsPct'].filter(k=>Number.isFinite(val(p,k)));
- const group=sign=>keys.filter(k=>Math.sign((val(p,k)-avg(k))*(lower(k)?-1:1))===sign).map(k=>stats[k][0]).join(', ')||'—';
- return `<div class="split"><div>${block('Динамика формы',chart(p),rate(form(p)))}${block('Последние пять карт',historyOf(p).slice(-5).reverse().map(historyRow).join(''))}</div>
+ const group=sign=>p.matchHistory.length<5?'Меньше 5 карт. Пока рано делать выводы.':keys.filter(k=>Math.sign((val(p,k)-avg(k))*(lower(k)?-1:1))===sign).map(k=>stats[k][0]).join(', ')||'—';
+ return `<div class="split"><div>${block('Динамика формы',`<div id="trend">${chart(p)}</div>`,'<small>По картам</small>')}${insights(p)}${block('Последние пять карт',historyOf(p).slice(-5).reverse().map(historyRow).join(''))}</div>
  <div>${block('Игрок и среднее турнира',keys.map(k=>duel(stats[k][0],val(p,k),avg(k),lower(k))).join('')+`<div class="pad"><b class="good">Сильные стороны</b><p>${group(1)}</p><b>Зоны роста</b><p>${group(-1)}</p></div>`)}${ratingInfo(p)}</div></div>`;
 }
 function historyRow(h){
@@ -163,11 +148,11 @@ function profile(){
  const [,id,tab='overview']=route,p=byId(id);
  if(!p)return missing();
  storage.set('recent',uniq([id,...storage.get('recent',[])]).slice(0,5));
- const tabs={overview:['Обзор',()=>overview(p)],details:['Расширенная статистика',()=>block('Статистика',Object.entries(stats).map(([k,[label,desc]])=>`<div class="row line"><span>${label}<small>${desc}</small></span><b>${num(val(p,k))}</b></div>`).join(''))],
+ const tabs={overview:['Обзор',()=>overview(p)],details:['Расширенная статистика',()=>'<div class="split"><div>'+tactics(p)+'</div><div>'+block('Статистика',Object.entries(stats).map(([k,[label,desc]])=>`<div class="row line"><span>${label}<small>${desc}</small></span><b>${num(val(p,k))}</b></div>`).join(''))+'</div></div>'],
  matches:['Матчи',()=>block('История выступлений',historyOf(p).reverse().map(historyRow).join(''))],
- maps:['Карты',()=>block('Рейтинг по картам',mapsOf(p).map(k=>link('matches/'+k+'/'+id,`${mapName(k)} · ${p.matchHistory.filter(h=>h.map===k).length} карт ${rate(mapScore(p,k))}`,'line row')).join(''))],
+ maps:['Карты',()=>byMap(p)],
  videos:['Хайлайты',()=>cards(clips.filter(c=>c.playerId===id))+events([p])],teams:['Составы и замены',()=>lineups(p)]};
- return `<div class="row heading">${back()}<div class="tools">${action(`favorite('${id}')`,icon('star'),storage.get('fav',[]).includes(id)?'active square':'square','Избранное')}${share()}</div></div>
+ return `<div class="row heading">${back()}<div class="tools">${action("playerCard()","PNG","", "Карточка PNG")}${action(`favorite('${id}')`,icon('star'),storage.get('fav',[]).includes(id)?'active square':'square','Избранное')}${share()}</div></div>
  <section class="pad profile"><div class="row"><div class="identity">${avatar(p)}<div><small>№ ${rank(p)} · ${esc(tournament)}</small><h1>${nick(p)}</h1></div></div>
  <div class="tools"><a class="btn" target="_blank" rel="noopener" href="https://steamcommunity.com/profiles/${id}">Steam</a>${action(`faceit('${id}')`,'FACEIT')}${link('compare/'+id,'Сравнить','primary')}</div></div>
  <div class="numbers">${metric('Skill Rating',rate(val(p,'skill')))}${metric('Tournament Rating',rate(val(p,'rating')))}${metric('Матчи',p.matches)}${p.volume!=null?metric('Зачёт',num(p.volume)):''}${metric('Карты',p.matchHistory.length)}${metric('Раунды',p.rounds)}</div></section>
@@ -175,7 +160,7 @@ function profile(){
 }
 function comparePage(){
  const a=byId(route[1]),b=byId(route[2]);
- const pick=(p,q,i)=>`<div>${p?profileLink(p):''}${playerSelect('Выберите игрока',p?.id,i?"location.hash=url('compare/'+(route[1]||'')+'/'+this.value)":"location.hash=url('compare/'+this.value+'/'+(route[2]||''))",q?.id)}</div>`;
- const group=keys=>keys.map(k=>duel(stats[k][0],val(a,k),val(b,k),lower(k))).join('');
- return heading('Сравнение',share())+`<section class="pair pad">${pick(a,b,0)}${pick(b,a,1)}</section>`+(!a||!b||a===b?empty('Выберите двух разных игроков'):block('Основные показатели',group(basic)+duel('Форма · 5 карт',form(a),form(b)))+block('Общие карты · рейтинг',mapsOf(a).filter(k=>mapsOf(b).includes(k)).map(k=>duel(mapName(k),mapScore(a,k),mapScore(b,k))).join('')||empty('Общих карт нет'))+block('Расширенная статистика',group(advanced.slice(3))));
+ const pick=(p,q,i)=>`<div>${p?'№ '+rank(p)+' · '+profileLink(p):''}${playerSelect('Выберите игрока',p?.id,i?"location.hash=url('compare/'+(route[1]||'')+'/'+this.value)":"location.hash=url('compare/'+this.value+'/'+(route[2]||''))",q?.id)}</div>`;
+ const group=keys=>keys.map(k=>duel(stats[k][0]+([val(a,k),val(b,k)].every(Number.isFinite)?' · Δ '+num(val(a,k)-val(b,k)):''),val(a,k),val(b,k),lower(k))).join('');
+ return heading('Сравнение',share())+`<section class="pair pad">${pick(a,b,0)}${pick(b,a,1)}</section>`+(!a||!b||a===b?empty('Выберите двух разных игроков'):`<div class="tools">${link('compare/'+b.id+'/'+a.id,'Поменять местами','btn')}${action("playerCard(true)","Скачать PNG")}</div>`+joint(a,b)+block('Основные показатели',group(basic)+duel('Форма · 5 карт',form(a),form(b)))+block('Общие карты · рейтинг',mapsOf(a).filter(k=>mapsOf(b).includes(k)).map(k=>duel(mapName(k),mapScore(a,k),mapScore(b,k))).join('')||empty('Общих карт нет'))+block('Расширенная статистика',group(advanced.slice(3))));
 }

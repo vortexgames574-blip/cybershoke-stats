@@ -1,3 +1,4 @@
+import {addPlayerExtras,packSnapshot} from './player-extras.js';
 import {clipURL} from './highlights.js';
 import { opponentPreview, details, extended } from './analytics.js';
 import { scoreMap, onlineStats, compareOnline } from './online-rating.js';
@@ -480,7 +481,9 @@ async function main() {
     output.tournaments[tName].excluded = tMatches.length - accepted.length;
   }
 
+  addPlayerExtras(output,demos);
   await fs.writeJson(OUTPUT_FILE, output, { spaces: 2 });
+  packSnapshot(output);
   log('info', 'Статистика обновлена!');
   await flushLog();
 }

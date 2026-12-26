@@ -109,7 +109,7 @@ async function main() {
     console.log(`[Python] Используется интерпретатор: ${label} (awpy доступен).`);
   } else {
     console.warn(`[Python] ${pythonRunner.reason}`);
-    console.warn('[Python] Продолжаем сбор данных CYBERSHOKE без статистики из демок.');
+    console.warn('[Python] Новые матчи без готового разбора останутся в очереди. Запустите setup-python-windows.bat.');
   }
 
   const browser = await chromium.launch(process.env.CI ? {headless:true} : { channel: 'chrome', headless: false, args: ['--start-maximized'] });
@@ -143,9 +143,15 @@ async function main() {
     const seenMapSignatures = new Set();
     let awpyJsonPath = path.join(MATCHES_DIR, `${matchId}_awpy.json`);
     
+    if (!pythonRunner.available && !await fs.pathExists(awpyJsonPath)) {
+      console.warn('Пропуск до установки парсера:',matchId);
+      process.exitCode=1;
+      continue;
+    }
     const scriptPath = path.join(__dirname, 'parse_demo.py');
 
     try {
+      let parsedCount=0;
       const localDemoBz2 = path.join(DEMOS_DIR, `${matchId}.dem.bz2`);
       const localDemoZip = path.join(DEMOS_DIR, `${matchId}.zip`);
       const localDemoDem = path.join(DEMOS_DIR, `${matchId}.dem`);
@@ -172,7 +178,7 @@ async function main() {
             if (await fs.pathExists(tempAwpyPath)) {
               try {
                 const data = await fs.readJson(tempAwpyPath);
-                if (Array.isArray(data)) combinedAwpyData.push(...data);
+                if (Array.isArray(data)&&data.length) {combinedAwpyData.push(...data);parsedCount++}
                 await fs.remove(tempAwpyPath);
               } catch (e) {
                 console.error(`  [!] Ошибка чтения JSON от awpy:`, e.message);
@@ -183,6 +189,7 @@ async function main() {
           }
         }
 
+        if (pythonRunner.available && parsedCount!==demosToParse.length) throw Error('Не все демо разобраны');
         if (combinedAwpyData.length > 0) {
           await fs.writeJson(awpyJsonPath, combinedAwpyData, { spaces: 2 });
         }
@@ -233,7 +240,7 @@ async function main() {
                   if (await fs.pathExists(tempAwpyPath)) {
                     try {
                       const data = await fs.readJson(tempAwpyPath);
-                      if (Array.isArray(data)) combinedAwpyDataDownload.push(...data);
+                      if (Array.isArray(data)&&data.length) {combinedAwpyDataDownload.push(...data);parsedCount++}
                       await fs.remove(tempAwpyPath);
                     } catch (e) {
                       console.error(`  [!] Ошибка чтения JSON от awpy: ${e.message}`);
@@ -244,12 +251,13 @@ async function main() {
                 }
               }
               
-              if (combinedAwpyDataDownload.length > 0) {
+              if (pythonRunner.available && parsedCount!==demosToParseDownload.length) throw Error('Не все демо разобраны');
+        if (combinedAwpyDataDownload.length > 0) {
                 await fs.writeJson(awpyJsonPath, combinedAwpyDataDownload, { spaces: 2 });
               }
             }
           } catch (err) {
-            console.error(`  Ошибка при скачивании:`, err.message);
+            throw new Error("Скачивание или разбор: "+err.message);
           }
         }
       }
@@ -259,6 +267,9 @@ async function main() {
         try { awpyData = await fs.readJson(awpyJsonPath); } catch (e) {}
       }
 
+      if (!Array.isArray(awpyData) || !awpyData.length || !awpyData.every(r=>r.map_name&&Number.isFinite(r.kills)&&Number.isFinite(r.deaths)&&r.rounds_played>0)) {
+        throw Error('Нет полного разбора демо. Матч оставлен для повторного сбора.');
+      }
       if (page.url() !== url) {
          await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
          await page.waitForTimeout(3000);
@@ -380,6 +391,7 @@ async function main() {
       }
 
     } catch (err) {
+      process.exitCode=1;
       console.error(`  [!] Ошибка:`, err.message);
     }
   }

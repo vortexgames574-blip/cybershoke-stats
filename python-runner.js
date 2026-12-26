@@ -25,6 +25,8 @@ export async function resolvePythonRunner(projectDir, env = process.env, platfor
     : path.join(projectDir, 'venv', 'bin', 'python');
   if (fs.existsSync(localPython)) add(localPython);
 
+  const dotPython = path.join(projectDir,'.venv',...(platform==='win32'?['Scripts','python.exe']:['bin','python']));
+  if(fs.existsSync(dotPython))add(dotPython);
   if (platform === 'win32') {
     add('py', ['-3']);
     add('python');
@@ -41,7 +43,7 @@ export async function resolvePythonRunner(projectDir, env = process.env, platfor
       });
       pythonFound = true;
       try {
-        await execFileAsync(candidate.executable, [...candidate.prefixArgs, '-c', 'import awpy'], {
+        await execFileAsync(candidate.executable, [...candidate.prefixArgs, '-c', 'from awpy import Demo; assert callable(getattr(Demo, "load", None))'], {
           env, windowsHide: true, timeout: 15000, encoding: 'utf8'
         });
         return { ...candidate, available: true };

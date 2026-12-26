@@ -18,7 +18,7 @@ function harness(){
   setTimeout(){},clearTimeout(){},confirm:()=>true
  });
  const run=s=>vm.runInContext(s,ctx);
- for(const file of ['app','repository','ui','players','matches','teams','router']){
+ for(const file of ['app','repository','ui','players','form','cards','posters','matches','teams','router']){
  const source=fs.readFileSync('docs/'+file+'.js','utf8');
  run(source.split('\nstart();')[0]);
  }
@@ -102,7 +102,7 @@ test('Все матчи и карты, все ролики, переходы и 
  for(const p of a.players)assert.ok(html.includes(p.id));
  }
  for(const [i,c] of (m.clips||[]).entries()){
- const html=go('clip/'+m.matchId+'/'+i);
+ const html=go('clip/'+m.matchId+'/'+i,m.tournament);
  assert.ok(html.includes(c.url));assert.equal(html.match(/<video/g).length,1);
  }
  }
@@ -182,4 +182,44 @@ test('Пересчёт 5×5 после обмена, восстановлени�
  run("clearLobby();addNames('Vega, Vega, vega, <img onerror=alert(1)>')");
  assert.equal(run('lobby.ids.length'),2);
  assert.ok(!run('registration()').includes('<img onerror'));
+});
+test('Профиль 3.6 — периоды, взвешивание, K/D и малая выборка',()=>{
+ const {go,run}=harness();
+ go('player/'+online.players[0].id);
+ for(const axis of ['rating','kd','adr','kast'])for(const n of [5,10,20,0]){
+ const a=run(`graphSeries(players[0],"${axis}",${n})`);
+ assert.equal(a.length,Math.min(n||1000,online.players[0].matchHistory.length));
+ assert.ok(Number.isFinite(a.at(-1).rolling));
+ }
+ assert.equal(run("periodValue([{kills:4,deaths:0}],'kd')"),null);
+ assert.equal(run("periodValue([{rounds:1,adr:10},{rounds:3,adr:30}],'adr')"),25);
+ assert.equal(run("lower('dpr')"),true);
+ assert.match(run('overview({...players[0],matchHistory:players[0].matchHistory.slice(0,1)})'),/Пока рано/);
+ assert.equal(run("periodValue([{rating:null}],'rating')"),null);
+});
+test('Очередь 20–100, обмен, выход, добавление и полный откат',()=>{
+ for(const n of [20,21,24,30,40,50,60,70,71,100]){
+ const {go,run}=harness();go('draft');
+ run(`addNames(Array.from({length:${n}},(_,i)=>'Guest'+i).join(','));lobby.caps=lobby.ids.slice(0,4);createTeams()`);
+ assert.equal(run('validLobby(lobby)'),true);
+ assert.equal(run('group().reserve.length'),n-20);
+ const before=run('JSON.stringify(lobby)');
+ run('createTeams(false,true)');
+ assert.equal(run('lobby.rounds.length'),1);
+ assert.equal(run('lobby.rounds[0].active.length'),20);
+ run('undo()');assert.equal(run('JSON.stringify(lobby)'),before);
+ run("toggleMember(lobby.ids.at(-1));addNames('newMember');createTeams()");
+ assert.equal(run('lobby.ids.length'),n);assert.equal(run('validLobby(lobby)'),true);
+ assert.equal(run("validLobby({...lobby,ids:[\"guest_');alert(1)//\"]})"),false);
+ }
+});
+test('Клатчи, мультикиллы и превью согласуются с исходными данными',()=>{
+ for(const p of data.tournaments['Все матчи'].players){
+ if(!p.extra||!p.extended)continue;
+ const x=p.extra,e=p.extended;
+ assert.equal(x.double+x.triple+e.quad+e.ace,e.multi);
+ assert.equal(x.v1+x.v2+e.v3+e.v4+e.v5,e.won);
+ }
+ const {run}=harness();
+ for(const name of run('[...posters]'))assert.ok(fs.existsSync('docs/img/clips/'+name+'.webp'));
 });

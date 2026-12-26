@@ -1,0 +1,15 @@
+{
+  "version": "12.8.2",
+  "scores": {
+    "performance": 0.81,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1
+  },
+  "metrics": {
+    "first-contentful-paint": 1807.116,
+    "largest-contentful-paint": 4005.6040000000007,
+    "total-blocking-time": 254,
+    "cumulative-layout-shift": 0.0005187258119725759
+  }
+}

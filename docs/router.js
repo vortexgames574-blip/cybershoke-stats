@@ -4,7 +4,7 @@ const pages={home,players:ranking,player:profile,matches:matchesPage,match:match
  winners:()=>heading('Победители')+'<section id="tab-home" class="pad"><div id="home-winners-root"></div></section>',
  help:()=>heading('Справка',action("$('#feedback').showModal()",'Обратная связь'))+block('Частые вопросы','<div id="faq" class="pad">Загрузка…</div>')+glossary()
 };
-const logo=`<img width="34" height="34" src="img/g192.png" alt=""><span>GEIMERI <em>STATS</em></span>`;
+const logo=`<img width="34" height="34" src="img/g192.png" alt="GEIMERI · Главная"><span>GEIMERI <em>STATS</em></span>`;
 function navItem(k){
  const selected=({player:'players',match:'matches',clip:'videos'})[route[0]]||route[0];
  return `<a href="${url(k)}" title="${names[k]}" aria-label="${names[k]}" ${k===selected?'aria-current="page"':''}>${icon(k)}<span>${names[k]}</span></a>`;
@@ -37,7 +37,7 @@ function home(){
  const moreLink=(k,title)=>link(k,title+icon('right'),'more');
  return `<section class="hero">${art('arena')}<div><div class="row"><small>GEIMERI &nbsp; / &nbsp; COUNTER-STRIKE 2</small>${share()}</div>
  <h1>${esc(tournament)}</h1><div class="numbers">${metric('Игроки',players.length)}${metric('Матчи',games.length)}${metric('Карты',sum(games.map(m=>m.maps.length)))}</div></div></section>
- <div class="quick">${link('players',icon('players')+'Рейтинг','primary')}${link('balance',icon('balance')+'Баланс 5×5','btn')}${link('draft',icon('draft')+'Драфт 4×','btn')}</div>
+ <small class="stamp">Обновлено ${new Date(db.generatedAt).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})}</small><div class="quick">${link('players',icon('players')+'Рейтинг','primary')}${link('balance',icon('balance')+'Баланс 5×5','btn')}${link('draft',icon('draft')+'Драфт 4×','btn')}${link('compare',icon('compare')+'Сравнить','btn')}</div>
  <div class="split">${block('Топ игроков',compact(players.slice(0,5)),moreLink('players','Все игроки'))}
  ${block('Последние матчи',games.slice(0,5).map(matchRow).join('')||empty('Нет матчей'),moreLink('matches','Все матчи'))}</div>
  <div class="row heading"><h2>Последние хайлайты</h2>${moreLink('videos','Все видео')}</div>${cards(clips.slice(0,3))}`;
@@ -45,6 +45,8 @@ function home(){
 function render(){
  const k=route[0];
  document.title=(names[k]||({player:displayName(byId(route[1])),match:'Матч '+route[1],clip:'Хайлайт'})[k]||'Главная')+' · GEIMERI Stats';
+ const video=$('video');
+ if(video?.pause){video.onerror=null;video.pause();video.removeAttribute('src');video.load()}
  view.innerHTML=Object.hasOwn(pages,k)?pages[k]():missing();
  if(k==='winners')window.renderWinners();
  if(k==='help')fetch('faq.html').then(r=>r.text()).then(s=>{if($('#faq'))$('#faq').innerHTML=s}).catch(()=>showToast('Справка недоступна'));
@@ -63,7 +65,14 @@ function navigate(){
  route=(path||'home').split('/');
  let t=new URLSearchParams(params).get('t')||storage.get('t',null);
  if(!t)try{t=localStorage.getItem('geimeri:lastTournament')}catch{}
- tournament=Object.hasOwn(db.tournaments,t)?t:db.tournaments.Онлайн?'Онлайн':'Все матчи';
+ tournament=Object.hasOwn(db.tournaments,t)?t:db.tournaments['25.12.2026']?'25.12.2026':db.tournaments.Онлайн?'Онлайн':'Все матчи';
+ if(!new URLSearchParams(params).has('t')){
+  if(['clip','match'].includes(route[0])&&tournament!=='Все матчи'){
+   const source=db.allMatches.find(m=>m.matchId===route[1]);
+   if(source&&Object.hasOwn(db.tournaments,source.tournament))tournament=source.tournament;
+  }
+  if(route[0]==='player'&&!db.tournaments[tournament].players.some(p=>p.id===route[1]))tournament='Все матчи';
+ }
  storage.set('t',tournament);
  currentStats=db.tournaments[tournament];
  players=currentStats.players;

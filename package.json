@@ -1,6 +1,6 @@
 {
   "name": "cybershoke-stats",
-  "version": "3.5.0",
+  "version": "3.6.1",
   "description": "GEIMERI CS2 Stats — статистика матчей Cybershoke",
   "type": "module",
   "scripts": {

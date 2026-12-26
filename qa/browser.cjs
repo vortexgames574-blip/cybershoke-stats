@@ -16,7 +16,7 @@ const server=http.createServer(async(req,res)=>{
  res.writeHead(200,{'Content-Type':types[file.split('.').pop()]||'application/octet-stream'});res.end(body);
  }catch{res.writeHead(404);res.end()}
 });
-const sizes=[[320,568],[360,800],[375,812],[390,844],[430,932],[768,1024],[1366,768],[1920,1080],[2560,1440]];
+const sizes=[[320,568],[360,800],[375,812],[390,844],[393,852],[412,915],[844,390],[1280,720],[1440,900],[1536,864],[3440,1440],[430,932],[768,1024],[1366,768],[1920,1080],[2560,1440]];
 async function verify(base){
  const client=await request.newContext({baseURL:base});
  try{
@@ -24,7 +24,7 @@ async function verify(base){
  assert.ok(index.includes('GEIMERI Stats'));
  const manifest=await (await client.get('manifest.json')).json();
  const files=[...index.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
- files.push(...manifest.icons.map(i=>i.src),'sw.js','img/maps.webp','data/stats.json','data/winners.json','faq.html','match-editor.html',...['Regular','Semibold','Bold','ExtraBold'].map(f=>'fonts/'+f+'.woff'));
+ files.push(...manifest.icons.map(i=>i.src),'sw.js','img/maps.webp','data/stats.json','data/stats.pack','data/winners.json','faq.html','match-editor.html',...['Regular','Semibold','Bold','ExtraBold'].map(f=>'fonts/'+f+'.woff'));
  for(const f of new Set(files)){
  const res=await client.get(f);
  assert.ok(res.ok()&&(await res.body()).length>0,f);
@@ -35,15 +35,16 @@ async function verify(base){
 async function run(base){
  await verify(base);
  if(process.argv.includes('--http'))return;
- const browser=await chromium.launch();
+ const browser=await chromium.launch({executablePath:process.env.CHROME});
  const errors=[];
  try{
  await fs.mkdir('screenshots',{recursive:true});
  for(const [width,height] of sizes){
+ if(process.env.WIDTH && width!==Number(process.env.WIDTH))continue;
  const mobile=width<=960;
  const p=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,serviceWorkers:'block',reducedMotion:'reduce'});
  p.on('pageerror',err=>errors.push(err.message));
- p.setDefaultTimeout(6000);
+ p.setDefaultTimeout(15000);
  if(!process.env.LIVE_MEDIA)await p.route('https://**',r=>r.abort());
  const go=async route=>{
  await p.goto(base+'#/'+route+'?t='+encodeURIComponent('Онлайн'),{waitUntil:'domcontentloaded'});
@@ -88,7 +89,7 @@ async function run(base){
  await click('Создать команды');await check('balanced');
  const change=async()=>{
  await p.locator('.team').first().locator('button').first().click();
- if(mobile)await p.locator('.tabs button').nth(1).click();
+ if(mobile)await p.locator('.mobile.tabs button').nth(1).click();
  await p.locator('.team').nth(1).locator('button').first().click();
  await click('Отменить');
  };
